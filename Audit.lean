@@ -19,7 +19,16 @@ run_cmd do
   let expected : List String := ["LeanMaxwellDerivation",
     "LeanMaxwellDerivation.ApprovedLight",
     "LeanMaxwellDerivation.Corkscrew",
-    "LeanMaxwellDerivation.Maxwell"]
+    "LeanMaxwellDerivation.Maxwell",
+    "LeanMaxwellDerivation.Carrier",
+    "LeanMaxwellDerivation.Dispersion",
+    "LeanMaxwellDerivation.NativeEnergy",
+    "LeanMaxwellDerivation.Polarization",
+    "LeanMaxwellDerivation.Radiation",
+    "LeanMaxwellDerivation.Sampling",
+    "LeanMaxwellDerivation.Readout",
+    "LeanMaxwellDerivation.Transport",
+    "LeanMaxwellDerivation.Vacuum"]
   let env ← getEnv
   for m in expected do
     unless env.header.moduleNames.any (fun n => n.toString == m) do
@@ -46,3 +55,15 @@ run_cmd do
 
 #print axioms LeanEinstein.Stage2.CorkscrewMaxwell.measured_fields
 #print axioms LeanEinstein.Stage2.CorkscrewMaxwell.continuum_maxwell
+#print axioms LeanEinstein.Wave.native_wave
+#print axioms LeanEinstein.Wave.action_to_maxwell
+#print axioms LeanEinstein.Wave.polarized_radiation
+#print axioms LeanEinstein.Wave.handedness
+#print axioms LeanEinstein.Wave.directed_transport
+#print axioms LeanEinstein.Wave.poynting_law
+#print axioms LeanEinstein.Wave.momentum_law
+#print axioms LeanEinstein.Wave.energy_limit
+#print axioms LeanEinstein.Wave.every_wavevector
+#print axioms LeanEinstein.Wave.samples_exist
+#print axioms LeanEinstein.Wave.sampled_electric
+#print axioms LeanEinstein.Wave.sampled_magnetic

@@ -1,6 +1,15 @@
 # LeanMaxwellDerivation
 
-This project owns the axial corkscrew wave and its measured Maxwell limit.
+[Three-dimensional radiation](RADIATION.md) extends the axial result to every
+nonzero wave vector. Start with LeanEinstein.Wave.every_wavevector in
+LeanMaxwellDerivation/Radiation.lean. The new prepared vacuum family has
+linear, circular and elliptical real-face polarizations. Its continuum fields
+obey all four vacuum Maxwell equations and local energy and momentum
+conservation. The two quadratures together recover the scaled native energy.
+
+## Original axial wave
+
+This project also retains the axial corkscrew wave and its measured Maxwell limit.
 The carrier proof uses the freely evolving C19 state. The approved probe
 specifies which component and orientation an observer reads. The native
 dispersion and its small-wavenumber derivative precede the continuum result.
