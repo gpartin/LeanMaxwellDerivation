@@ -234,3 +234,296 @@
 -    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp z u).const_mul a).deriv
 +    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp z u).const_mul
 +      a).deriv
+--- a/LeanPool/C19Maxwell/Carrier.lean
++++ b/LeanPool/C19Maxwell/Carrier.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7 +7,4 @@
+-import LeanMaxwellDerivation.Dispersion
++/- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.Dispersion
+@@ -10,0 +14,2 @@
++
++@[expose] public section
+@@ -18,0 +24 @@
++/-- Two transverse amplitudes and a constant background at the native vacuum radius. -/
+@@ -19,0 +26 @@
++  /-- First transverse amplitude. -/
+@@ -20,0 +28 @@
++  /-- Second transverse amplitude. -/
+@@ -21,0 +30 @@
++  /-- Constant component orthogonal to both amplitudes. -/
+@@ -34,0 +44 @@
++/-- Phase derivative of the real carrier. -/
+@@ -37,0 +48 @@
++/-- The two quadratures form a single complex field of constant density. -/
+@@ -55,0 +67 @@
++/-- A vacuum launch on all lattice sites and layers, with refinement parameter e. -/
+@@ -135,2 +147,3 @@
+-    (bal : ∀ n i j, (q (n+2)).chi i j - 2*(q (n+1)).chi i j + (q n).chi i j =
+-      ((-(2*h^2):ℝ):ℂ) * scalarC19Laplacian infiniteGeometry (fun l => (q (n+1)).chi l j) i) :
++    (bal : ∀ n i j, (q (n + 2)).chi i j - 2 * (q (n + 1)).chi i j + (q n).chi i j =
++      ((-(2 * h ^ 2) : ℝ) : ℂ) * scalarC19Laplacian infiniteGeometry
++        (fun l => (q (n + 1)).chi l j) i) :
+@@ -139 +152,3 @@
+-  rw [← show incident 19 = Stage1.incidentPotential infiniteGeometry from funext fun s => funext fun i => funext fun p => funext fun c => Stage1.incident_is_native s i p c]
++  rw [← show incident 19 = Stage1.incidentPotential infiniteGeometry from
++    funext fun s => funext fun i => funext fun p => funext fun c =>
++      Stage1.incident_is_native s i p c]
+@@ -157 +172,2 @@
+-  · change HasDerivAt (fun t => incident 19 mid i (c3Line (mid.psi i) u t) (c3Line (mid.chi i) v t)) _ 0
++  · change HasDerivAt (fun t => incident 19 mid i
++        (c3Line (mid.psi i) u t) (c3Line (mid.chi i) v t)) _ 0
+@@ -161 +177,2 @@
+-        c3ScaleReal (-(2*h^2)) (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l j) i) :=
++        c3ScaleReal (-(2*h^2))
++          (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l j) i) :=
+--- a/LeanPool/C19Maxwell/Dispersion.lean
++++ b/LeanPool/C19Maxwell/Dispersion.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7,2 +7,5 @@
+-import LeanMaxwellDerivation.Maxwell
+-import C19Core.Extensions.Stencil
++/- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.Maxwell
++public import LeanPool.C19Core.C19Fourier
+@@ -12,0 +16,2 @@
++@[expose] public section
++
+@@ -15,2 +20 @@
+-open Filter Topology
+-open LeanDirac
++open Filter Topology LeanDirac
+@@ -17,0 +22 @@
++/-- Real coordinates in the aligned face frame. -/
+@@ -19,0 +25 @@
++/-- Euclidean pairing of spatial triples. -/
+@@ -21,0 +28 @@
++/-- Componentwise scalar multiplication. -/
+@@ -23,0 +31 @@
++/-- Continuum angular frequency from the second moment of C19. -/
+@@ -76,0 +85 @@
++/-- Fixed native time step. -/
+--- a/LeanPool/C19Maxwell/NativeEnergy.lean
++++ b/LeanPool/C19Maxwell/NativeEnergy.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7 +7,4 @@
+-import LeanMaxwellDerivation.Transport
++/- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.Transport
+@@ -11,0 +15,2 @@
++
++@[expose] public section
+@@ -20,0 +26 @@
++/-- Sum of the squared semiaxes. -/
+@@ -34 +40,2 @@
+-  simp only [Complex.normSq_apply, difference, carrier, profile, tangent, Complex.sub_re, Complex.sub_im]
++  simp only [Complex.normSq_apply, difference, carrier, profile, tangent,
++    Complex.sub_re, Complex.sub_im]
+@@ -48,0 +56 @@
++/-- Forward kinetic reading from two consecutive layers of the vacuum carrier. -/
+--- a/LeanPool/C19Maxwell/Polarization.lean
++++ b/LeanPool/C19Maxwell/Polarization.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7 +7,4 @@
+-import LeanMaxwellDerivation.Vacuum
++/- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.Vacuum
+@@ -10,0 +14,2 @@
++
++@[expose] public section
+@@ -20,0 +26 @@
++/-- An oriented orthonormal frame with propagation direction d. -/
+@@ -21,0 +28 @@
++  /-- First unit vector normal to the propagation direction. -/
+@@ -22,0 +30 @@
++  /-- Second transverse unit vector completing the oriented frame. -/
+@@ -31,0 +40 @@
++/-- Scale a spatial triple by its inverse length. -/
+@@ -62 +71,2 @@
+-  have b : inner3 d x = 0 := by rw [show x = normalize v from rfl, normalize, scale_right, hv, mul_zero]
++  have b : inner3 d x = 0 := by
++    rw [show x = normalize v from rfl, normalize, scale_right, hv, mul_zero]
+@@ -71 +81 @@
+-def polarized (r a b : ℝ) (bound : a^2 + b^2 ≤ 361) : Mode (scale r d) where
++def polarized (r a b : ℝ) (bound : a ^ 2 + b ^ 2 ≤ 361) : Mode (scale r d) where
+@@ -84 +94 @@
+-variable (r a b : ℝ) (bound : a^2 + b^2 ≤ 361)
++variable (r a b : ℝ) (bound : a ^ 2 + b ^ 2 ≤ 361)
+@@ -106 +116 @@
+-theorem linear (ha : a^2 + 0^2 ≤ (361:ℝ)) (θ : ℝ) :
++theorem linear (ha : a ^ 2 + 0 ^ 2 ≤ (361 : ℝ)) (θ : ℝ) :
+@@ -111 +121 @@
+-theorem circular (same : a^2 = b^2) (θ : ℝ) :
++theorem circular (same : a ^ 2 = b ^ 2) (θ : ℝ) :
+--- a/LeanPool/C19Maxwell/Radiation.lean
++++ b/LeanPool/C19Maxwell/Radiation.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7,3 +7,6 @@
+-import LeanMaxwellDerivation.NativeEnergy
+-import LeanMaxwellDerivation.Polarization
+-import LeanMaxwellDerivation.Sampling
++/- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.NativeEnergy
++public import LeanPool.C19Maxwell.Polarization
++public import LeanPool.C19Maxwell.Sampling
+@@ -12,0 +16,2 @@
++
++@[expose] public section
+@@ -75 +80,2 @@
+-    fun x t ht => ⟨samples_exist x t ht, fun s j => ⟨sampled_electric s m j, sampled_magnetic s m j⟩⟩,
++    fun x t ht => ⟨samples_exist x t ht,
++      fun s j => ⟨sampled_electric s m j, sampled_magnetic s m j⟩⟩,
+@@ -80 +86 @@
+-    (a b : ℝ) (ha : 0 < a) (bound : a^2 + b^2 ≤ 361) :
++    (a b : ℝ) (ha : 0 < a) (bound : a ^ 2 + b ^ 2 ≤ 361) :
+@@ -98 +104 @@
+-    (a b : ℝ) (ha : 0 < a) (bound : a^2 + b^2 ≤ 361) :
++    (a b : ℝ) (ha : 0 < a) (bound : a ^ 2 + b ^ 2 ≤ 361) :
+--- a/LeanPool/C19Maxwell/Readout.lean
++++ b/LeanPool/C19Maxwell/Readout.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7 +7,4 @@
+-import LeanMaxwellDerivation.Carrier
++/- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.Carrier
+@@ -11,0 +15,2 @@
++
++@[expose] public section
+@@ -17,0 +23 @@
++/-- Oriented cross product in the face frame. -/
+@@ -20,0 +27 @@
++/-- Antisymmetric components of an array of face differences. -/
+@@ -23,0 +31 @@
++/-- Phase at a macroscopic point and time. -/
+@@ -27,0 +36 @@
++/-- Continuum electric reading as a function of phase. -/
+@@ -29,0 +39 @@
++/-- Continuum magnetic reading as a function of phase. -/
+@@ -31,0 +42 @@
++/-- Negative time difference of the real carrier divided by the scaled tick. -/
+@@ -34,0 +46 @@
++/-- Forward face difference of the real carrier divided by the spatial step. -/
+@@ -37,0 +50 @@
++/-- Phase at a specified site and time layer. -/
+@@ -48 +61,2 @@
+-  rw [show ((n:ℝ)+1) * phaseStep k e = n * phaseStep k e + phaseStep k e by ring, sub_add_eq_sub_sub]
++  rw [show ((n:ℝ)+1) * phaseStep k e = n * phaseStep k e + phaseStep k e by ring,
++    sub_add_eq_sub_sub]
+--- a/LeanPool/C19Maxwell/Sampling.lean
++++ b/LeanPool/C19Maxwell/Sampling.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7 +7,4 @@
+-import LeanMaxwellDerivation.Readout
++/- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.Readout
+@@ -10,0 +14,2 @@
++
++@[expose] public section
+@@ -17,0 +23 @@
++/-- Read the real field on consecutive layers at a fixed site. -/
+@@ -20,0 +27 @@
++/-- Read a real field difference across a face on the same layer. -/
+@@ -33,0 +41 @@
++/-- Sequences of integer sites and layers converging in macroscopic coordinates. -/
+@@ -34,0 +43 @@
++  /-- Positive sequence of refinement scales. -/
+@@ -35,0 +45 @@
++  /-- Lattice sites approaching the macroscopic position after scaling. -/
+@@ -36,0 +47 @@
++  /-- Committed time layers approaching the macroscopic time after scaling. -/
+@@ -94 +105 @@
+-    (lin : ∀ θ e, f θ e = Real.cos θ * f 0 e + Real.sin θ * f (Real.pi/2) e)
++    (lin : ∀ θ e, f θ e = Real.cos θ * f 0 e + Real.sin θ * f (Real.pi / 2) e)
+@@ -105 +116,2 @@
+-    ((Real.continuous_sin.continuousAt.tendsto.comp p).mul ((lim (Real.pi/2)).comp s.refine))).congr'
++    ((Real.continuous_sin.continuousAt.tendsto.comp p).mul
++      ((lim (Real.pi/2)).comp s.refine))).congr'
+--- a/LeanPool/C19Maxwell/Transport.lean
++++ b/LeanPool/C19Maxwell/Transport.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7 +7,4 @@
+-import LeanMaxwellDerivation.Vacuum
++/- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.Vacuum
+@@ -12,0 +16,2 @@
++@[expose] public section
++
+@@ -16,0 +22 @@
++/-- Energy per volume in the chosen normalization of the vacuum fields. -/
+@@ -18,0 +25 @@
++/-- Poynting flux with inverse magnetic coefficient twelve. -/
+@@ -26,0 +34 @@
++/-- Local measured energy at a given phase. -/
+@@ -27,0 +36 @@
++/-- Local measured momentum per volume. -/
+@@ -28,0 +38 @@
++/-- Energy flux for the measured wave. -/
+@@ -29,0 +40 @@
++/-- One row of the momentum flux for the measured wave. -/
+@@ -126 +137,5 @@
+-  fin_cases i <;> simp [momentum, cross3] <;> fun_prop
++  have cell (i j : Fin 3) := ((a i).mul (b j)).sub ((a j).mul (b i))
++  fin_cases i
++  · exact cell 1 2
++  · exact cell 2 0
++  · exact cell 0 1
+--- a/LeanPool/C19Maxwell/Vacuum.lean
++++ b/LeanPool/C19Maxwell/Vacuum.lean
+@@ -3 +3 @@
+-Released under MIT license as described in the file LICENSE.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -7 +7,4 @@
+-import LeanMaxwellDerivation.Readout
++/- Adapted from the MIT-licensed gpartin/LeanMaxwellDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.Readout
+@@ -12,0 +16,2 @@
++@[expose] public section
++
+@@ -16,0 +22 @@
++/-- Derivative along a coordinate line with phase rate r. -/
+@@ -18,0 +25 @@
++/-- Three spatial partials of each component of the observed field. -/
+@@ -21,0 +29 @@
++/-- Trace of the spatial derivative matrix. -/
+@@ -25,0 +34 @@
++/-- Spatial curl of the field along the plane-wave phase. -/
+@@ -27,0 +37 @@
++/-- Time derivative at a fixed spatial position. -/
+@@ -56,0 +67 @@
++/-- Second phase derivative of the real carrier. -/
+@@ -85,0 +97 @@
++/-- The four vacuum laws at a single phase in the native speed convention. -/
