@@ -1,0 +1,10 @@
+name = "LeanMaxwellDerivation"
+defaultTargets = ["LeanMaxwellDerivation"]
+
+[[lean_lib]]
+name = "LeanMaxwellDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "42fa2f292425e150ec916830c7422ad3d5ef5d6b"
