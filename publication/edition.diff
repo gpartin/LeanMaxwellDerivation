@@ -1,0 +1,236 @@
+--- a/LeanPool/C19Maxwell/ApprovedLight.lean
++++ b/LeanPool/C19Maxwell/ApprovedLight.lean
+@@ -1 +1,14 @@
+-import LeanMaxwellDerivation.Corkscrew
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.Corkscrew
++
++/-! # Approved Light -/
++
++@[expose] public section
+@@ -5,0 +19 @@
++open scoped Stage2
+@@ -10,0 +25 @@
++/-- True for the right-handed launch. -/
+@@ -14,0 +30 @@
++/-- Signed handedness of the circular polarization, either +1 or −1. -/
+@@ -15,0 +32 @@
++/-- Spatial phase advance of the reference launch, π/2 per axial step. -/
+@@ -16,0 +34 @@
++/-- Time increment used by the reference corkscrew history. -/
+@@ -17,0 +36 @@
++/-- Temporal phase advance determined by the reference pitch and discrete dispersion. -/
+@@ -18,0 +38 @@
++/-- Native two-field history at the reference pitch for the chosen handedness. -/
+@@ -19,0 +40 @@
++/-- Face amplitude of the reference corkscrew launch. -/
+--- a/LeanPool/C19Maxwell/Corkscrew.lean
++++ b/LeanPool/C19Maxwell/Corkscrew.lean
+@@ -1 +1,5 @@
+-import C19Core.Extensions.Incident
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
+@@ -2,0 +7,8 @@
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19Core.Incident
++
++/-! # Corkscrew -/
++
++@[expose] public section
+@@ -6,0 +19 @@
++open scoped Stage2
+@@ -14,0 +28 @@
++/-- Native circular-wave history with vanishing Ψ and axial phase varying in space and time. -/
+@@ -18 +32 @@
+-theorem fixed_density (a s b θ : ℝ) (hand : s^2=1) (radius : a^2+b^2=361) :
++theorem fixed_density (a s b θ : ℝ) (hand : s ^ 2 = 1) (radius : a ^ 2 + b ^ 2 = 361) :
+@@ -20 +34,2 @@
+-  simp [field,density,Fin.sum_univ_three,Complex.normSq_ofReal,-Complex.ofReal_cos,-Complex.ofReal_sin]
++  simp [field,density,Fin.sum_univ_three,Complex.normSq_ofReal,-Complex.ofReal_cos,
++    -Complex.ofReal_sin]
+@@ -34 +49 @@
+-    <;> push_cast <;> ring
++    <;> ring
+@@ -37 +52 @@
+-theorem native_balance (a s b k ω h : ℝ) (disp : 1-Real.cos ω=12*h^2*(1-Real.cos k))
++theorem native_balance (a s b k ω h : ℝ) (disp : 1 - Real.cos ω = 12 * h ^ 2 * (1 - Real.cos k))
+@@ -60,2 +75,2 @@
+-theorem free_wave (a s b k ω h : ℝ) (hand : s^2=1) (radius : a^2+b^2=361)
+-    (disp : 1-Real.cos ω=12*h^2*(1-Real.cos k)) (n : ℕ) :
++theorem free_wave (a s b k ω h : ℝ) (hand : s ^ 2 = 1) (radius : a ^ 2 + b ^ 2 = 361)
++    (disp : 1 - Real.cos ω = 12 * h ^ 2 * (1 - Real.cos k)) (n : ℕ) :
+@@ -63 +78,2 @@
+-    EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q (n+2)) := by
++    EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q
++      (n+2)) := by
+@@ -65 +81,2 @@
+-  rw [← show incident 19 = Stage1.incidentPotential infiniteGeometry from funext fun s => funext fun i => funext fun p => funext fun c => Stage1.incident_is_native s i p c]
++  rw [← show incident 19 = Stage1.incidentPotential infiniteGeometry from funext fun s => funext
++    fun i => funext fun p => funext fun c => Stage1.incident_is_native s i p c]
+@@ -83 +100,2 @@
+-  · change HasDerivAt (fun t => incident 19 mid i (c3Line (mid.psi i) u t) (c3Line (mid.chi i) v t)) _ 0
++  · change HasDerivAt (fun t => incident 19 mid i (c3Line (mid.psi i) u t) (c3Line (mid.chi i) v
++      t)) _ 0
+@@ -87 +105,2 @@
+-        c3ScaleReal (-(2*h^2)) (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l j) i) :=
++        c3ScaleReal (-(2*h^2)) (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l
++          j) i) :=
+@@ -107,0 +127 @@
++/-- Forward time difference of a face amplitude divided by the timestep. -/
+@@ -108,0 +129 @@
++/-- Forward axial difference of a face amplitude at fixed time. -/
+@@ -114,2 +135,2 @@
+-theorem face_pair_update (a s b k ω h : ℝ) (hh : h≠0)
+-    (disp : 1-Real.cos ω=12*h^2*(1-Real.cos k)) (j : Fin 3) (n : ℕ) (z : ℤ) :
++theorem face_pair_update (a s b k ω h : ℝ) (hh : h ≠ 0)
++    (disp : 1 - Real.cos ω = 12 * h ^ 2 * (1 - Real.cos k)) (j : Fin 3) (n : ℕ) (z : ℤ) :
+@@ -147 +168,2 @@
+-    EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q (n+2)) := by
++    EulerStepForSitePotential (Stage1.incidentPotential infiniteGeometry) 1 h (q n) (q (n+1)) (q
++      (n+2)) := by
+--- a/LeanPool/C19Maxwell/Maxwell.lean
++++ b/LeanPool/C19Maxwell/Maxwell.lean
+@@ -1,2 +1,15 @@
+-import LeanMaxwellDerivation.ApprovedLight
+-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanEinsteinDerivation. -/
++module
++
++public import LeanPool.C19Maxwell.ApprovedLight
++public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
++
++/-! # Corkscrew Maxwell -/
++
++@[expose] public section
+@@ -7,0 +21 @@
++/-- Reference timestep for the Maxwell face differences. -/
+@@ -8,0 +23 @@
++/-- Complex triplet field indexed by discrete time and cubic site. -/
+@@ -9,0 +25 @@
++/-- Translate an integer site along one coordinate axis. -/
+@@ -17,0 +34 @@
++/-- Magnetic readout from the signed axial differences of the two transverse face amplitudes. -/
+@@ -21,0 +39 @@
++/-- Forward or backward lattice difference along a selected axis and component. -/
+@@ -24,0 +43 @@
++/-- Curl formed from the selected forward or backward lattice differences. -/
+@@ -27,0 +47 @@
++/-- Sum of the three diagonal directional differences. -/
+@@ -45 +65,2 @@
+-  refine ⟨ApprovedLight.launch_native p,(quarter_turn_face 1 p.hand (Real.sqrt 360) ApprovedLight.angle₀).1,?_⟩
++  refine ⟨ApprovedLight.launch_native p,(quarter_turn_face 1 p.hand (Real.sqrt 360)
++    ApprovedLight.angle₀).1,?_⟩
+@@ -52 +73,12 @@
+-    fin_cases j <;> simp [curl,diff,E,B,shift,ez] <;> first | linear_combination -y.1 | linear_combination x.1
++    fin_cases j
++    · simp only [B, Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero, sub_neg_eq_add, curl, diff,
++        ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero, sub_self, zero_sub,
++        neg_add_rev, neg_neg, sub_zero, neg_mul]
++      linear_combination -y.1
++    · simp only [B, Fin.isValue, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero, curl,
++        diff, ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero, sub_self,
++        sub_neg_eq_add, zero_sub, neg_add_rev, neg_neg, sub_zero, neg_mul]
++      linear_combination x.1
++    · simp only [B, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val, sub_self, curl, diff,
++        ↓reduceIte, E, shift, Fin.reduceEq, add_zero, ez, neg_zero, sub_neg_eq_add, zero_sub,
++        neg_add_rev, neg_neg, sub_zero, mul_zero]
+@@ -55 +87,15 @@
+-    fin_cases j <;> simp [curl,diff,E,B,shift,ez,sub_eq_add_neg] <;> first | linear_combination -x.2 | linear_combination -y.2
++    fin_cases j
++    · simp only [E, Fin.zero_eta, Fin.isValue, sub_eq_add_neg, neg_neg, curl, diff,
++        Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift, Fin.reduceEq, add_zero,
++        Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg, neg_add_rev, zero_add,
++        neg_zero]
++      linear_combination -x.2
++    · simp only [E, Fin.mk_one, Fin.isValue, sub_eq_add_neg, neg_neg, curl, diff,
++        Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift, Fin.reduceEq, add_zero,
++        Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg, neg_add_rev, zero_add,
++        neg_zero]
++      linear_combination -y.2
++    · simp only [E, Fin.reduceFinMk, Fin.isValue, ez, neg_zero, sub_self, curl, diff,
++        Bool.false_eq_true, ↓reduceIte, B, Matrix.cons_val, shift, Fin.reduceEq, add_zero,
++        Matrix.cons_val_one, Matrix.cons_val_zero, Int.reduceNeg, sub_eq_add_neg, neg_add_rev,
++        neg_neg, zero_add, mul_zero]
+@@ -61 +107,2 @@
+-  have pos : 0≤Real.sqrt 12*h := mul_nonneg (Real.sqrt_nonneg _) (by norm_num [h,ApprovedLight.step])
++  have pos : 0≤Real.sqrt 12*h := mul_nonneg (Real.sqrt_nonneg _) (by norm_num [h,
++    ApprovedLight.step])
+@@ -85,11 +131,0 @@
+-private theorem phase_slope (b : ℝ) :
+-    HasDerivAt (fun k : ℝ => Real.arcsin (b * Real.sin (k / 2))) (b / 2) 0 := by
+-  have u : HasDerivAt (fun t : ℝ => Real.sin (t / 2)) (1 / 2) 0 := by
+-    simpa only [Function.comp_def, zero_div, Real.cos_zero, one_mul] using
+-      (Real.hasDerivAt_sin (0/2)).comp (h := fun t : ℝ => t / 2) (0:ℝ)
+-        ((hasDerivAt_id' (0:ℝ)).div_const 2)
+-  have a : HasDerivAt Real.arcsin 1 (b * Real.sin ((0:ℝ)/2)) := by
+-    simpa using (Real.hasDerivAt_arcsin (x:=0) (by norm_num) (by norm_num))
+-  simpa only [Function.comp_def, one_mul, mul_one_div] using
+-    a.comp (h := fun k : ℝ => b * Real.sin (k / 2)) 0 (u.const_mul b)
+-
+@@ -98,6 +134,8 @@
+-  have e : 2 * (Real.sqrt 12 * h / 2) / h = Real.sqrt 12 := by
+-    norm_num [h, ApprovedLight.step]
+-    ring
+-  have c := ((phase_slope (Real.sqrt 12 * h)).const_mul 2).div_const h
+-  rw [e] at c
+-  exact c
++  have u := (Real.hasDerivAt_sin (0/2)).comp (0:ℝ) ((hasDerivAt_id' (0:ℝ)).div_const 2)
++  have v := u.const_mul (Real.sqrt 12*h)
++  have a : HasDerivAt Real.arcsin 1 (Real.sqrt 12*h*Real.sin ((0:ℝ)/2)) := by
++    simpa using (Real.hasDerivAt_arcsin (x:=0) (by norm_num) (by norm_num))
++  have c := ((a.comp 0 v).const_mul 2).div_const h
++  convert c using 1
++  · rfl
++  · simp [h,ApprovedLight.step]; ring
+@@ -108 +146,2 @@
+-    (by dsimp [k,ApprovedLight.pitch₀]; positivity) (by dsimp [k,ApprovedLight.pitch₀]; linarith [Real.pi_pos])
++    (by dsimp [k,ApprovedLight.pitch₀]; positivity)
++    (by dsimp [k,ApprovedLight.pitch₀]; linarith [Real.pi_pos])
+@@ -112 +151,3 @@
+-  have hi : phaseAdvance k≤Real.pi := by unfold phaseAdvance; linarith [Real.arcsin_le_pi_div_two (Real.sqrt 12*h*Real.sin (k/2))]
++  have hi : phaseAdvance k≤Real.pi := by
++    unfold phaseAdvance
++    linarith [Real.arcsin_le_pi_div_two (Real.sqrt 12*h*Real.sin (k/2))]
+@@ -122,0 +164 @@
++/-- Derivative of the transverse circular profile with respect to phase. -/
+@@ -131 +173,2 @@
+-  · simpa [tangent,Corkscrew.field,-Complex.ofReal_sin] using (Real.hasDerivAt_sin θ).const_mul p.hand
++  · simpa [tangent,Corkscrew.field,-Complex.ofReal_sin] using (Real.hasDerivAt_sin θ).const_mul
++      p.hand
+@@ -147 +190,2 @@
+-  have pa : HasDerivAt (profile p j) (tangent p j θ) (θ-phaseAdvance (k*0)) := by simpa [zero] using profile_deriv p j θ
++  have pa : HasDerivAt (profile p j) (tangent p j θ) (θ-phaseAdvance (k*0)) := by
++    simpa [zero] using profile_deriv p j θ
+@@ -163,0 +208 @@
++/-- Continuum magnetic field read from the two transverse profile derivatives. -/
+@@ -186,0 +232 @@
++/-- Curl of a three-component field depending on the axial coordinate alone. -/
+@@ -200,0 +247 @@
++/-- Source-free divergence and curl equations for the axial continuum fields. -/
+@@ -213 +260,2 @@
+-    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp t u).const_mul a).deriv
++    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp t u).const_mul
++      a).deriv
+@@ -217 +265,2 @@
+-    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp z u).const_mul a).deriv
++    simpa only [Function.comp_def,mul_one] using (((tangent_deriv p j θ).comp z u).const_mul
++      a).deriv

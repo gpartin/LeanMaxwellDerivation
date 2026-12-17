@@ -5,9 +5,9 @@ namespace LeanEinstein.Stage2.CorkscrewMaxwell
 noncomputable section
 open Stage1Native Stage1Native.SharedAction Corkscrew Filter Topology
 
-private abbrev h := ApprovedLight.step
-private abbrev F := ℕ → CubicSite → C3
-private def shift (i : CubicSite) (axis : Fin 3) (s : ℤ) : CubicSite :=
+abbrev h := ApprovedLight.step
+abbrev F := ℕ → CubicSite → C3
+def shift (i : CubicSite) (axis : Fin 3) (s : ℤ) : CubicSite :=
   fun j => i j + if j=axis then s else 0
 
 /-- E is minus the temporal difference of the native face amplitudes.
