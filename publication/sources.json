@@ -3,13 +3,20 @@
   "repository": "LeanMaxwellDerivation",
   "toolchain": "leanprover/lean4:v4.36.0",
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
-  "patch": "34443c88eb82f1614aafd3af3b11d7d1ce35dd43ba19daf93b247e453c72efb1",
+  "patch": "617d4d5d9a6d43ece7bea0ab7c410179ab1b6dff7fcdbe506148d24a1f31e0b9",
   "modules": [
     {
       "file": "LeanPool/C19Maxwell/ApprovedLight.lean",
       "source": "LeanMaxwellDerivation/ApprovedLight.lean",
       "input": "5ce8dc89f63e77a064bbaf368d5f62a09012c19be92012e3d7858828471d1760",
       "output": "55daf214c48f8f9c6c1726e4a32b8475977753653f891cf98fe2f22854fb3674",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Maxwell/Carrier.lean",
+      "source": "LeanMaxwellDerivation/Carrier.lean",
+      "input": "f352a711ab34f24a0c96c5ed26790fd670e1010f242ceb7d18306c7c77f3e010",
+      "output": "3b6e5f6332f524697ae22cfe5bc942eb48a4b5a7f0662bfa218ffb5240dd5e80",
       "role": "proof"
     },
     {
@@ -20,10 +27,66 @@
       "role": "proof"
     },
     {
+      "file": "LeanPool/C19Maxwell/Dispersion.lean",
+      "source": "LeanMaxwellDerivation/Dispersion.lean",
+      "input": "bb49ced3b7f27269f9954b85f83645aef3b1a47a0e04b15e5bfdf696621fed4b",
+      "output": "7b0374d7ef94eda7d37dd0ef852718026c62ab4dd58729d3bcce2ae46507d515",
+      "role": "proof"
+    },
+    {
       "file": "LeanPool/C19Maxwell/Maxwell.lean",
       "source": "LeanMaxwellDerivation/Maxwell.lean",
       "input": "4f73e5558a5695d6f1f33e38f583789ce6ee87b4f0c20a97af93af8aa0fda25a",
       "output": "caef1d82e453bfdc9129e4ccf970fa3c0426c5608227c621fc3bdc47079aa8d5",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Maxwell/NativeEnergy.lean",
+      "source": "LeanMaxwellDerivation/NativeEnergy.lean",
+      "input": "675a51f64d82869cb03b8a5292e2330f878d9cc58f42db5f0e136bd8bca9ec6c",
+      "output": "f94d72accdc0004ee09a11cdc3cbece83b2d4ce7c32b60efc29657cecb808542",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Maxwell/Polarization.lean",
+      "source": "LeanMaxwellDerivation/Polarization.lean",
+      "input": "94cbfd92a570f4d8b59316b7f5f0e550d467097c50986c5ee397bcb19c01b0c1",
+      "output": "62428877b9c3beb11a163f0033d0379428669e91f6b0072ed7f85d785d902e83",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Maxwell/Radiation.lean",
+      "source": "LeanMaxwellDerivation/Radiation.lean",
+      "input": "94d35f61ae017400d48c68638564f8e2ea279b873e003ddfe821dfbc814131ab",
+      "output": "1eb99cffce672f776c6eb035d39d11fecd5a7c8503cbd91cbe9fded9c66fef1a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Maxwell/Readout.lean",
+      "source": "LeanMaxwellDerivation/Readout.lean",
+      "input": "48f9c903ef9cdd24cd1ab2983eabdad6811c56404907eaa252bee818a489b6f1",
+      "output": "6fcb391a62fa9a88a6aa2047ea693fd1dccbd6933cb4ab25a0435d4c542f89c0",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Maxwell/Sampling.lean",
+      "source": "LeanMaxwellDerivation/Sampling.lean",
+      "input": "a285059fe116433e8095f67f533f84e3050a9a903d57b4e26a84ab07120f4448",
+      "output": "1753bdbeae5a1d0c78ab22d086c138fad6069f070039cb39322f6232aae96243",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Maxwell/Transport.lean",
+      "source": "LeanMaxwellDerivation/Transport.lean",
+      "input": "717d8e58efb113c5dddb200d17eee26ead4058d56cd0da363ed50805aa7b95fe",
+      "output": "2a931adf0e9b7c04a04e22ec1253ffe77910c7ec8d9748c53de5312a4bd4ced9",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Maxwell/Vacuum.lean",
+      "source": "LeanMaxwellDerivation/Vacuum.lean",
+      "input": "6451e621c0b83bbdd2b7a805b40c7f5bef95d1db0dd82ad9b7a42bd2219991ea",
+      "output": "7dc7d0e852982af80de8980dd99578972593907f65752eb9a9a0d7d903ac9b92",
       "role": "proof"
     }
   ]

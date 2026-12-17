@@ -1,6 +1,6 @@
 # C19Maxwell publication sources
 
-This edition contains 3 implementation modules. Its source is the native files listed in sources.json plus the reviewed text changes in edition.diff. Source and result digests use UTF-8 and LF. The diff applies to temporary module paths only. The verifier rejects edits to either side when the hashes disagree.
+This edition contains 12 implementation modules. Its source is the native files listed in sources.json plus the reviewed text changes in edition.diff. Source and result digests use UTF-8 and LF. The diff applies to temporary module paths only. The verifier rejects edits to either side when the hashes disagree.
 
 Use [C19Workspace](https://github.com/gpartin/C19Workspace) with the pins for this release. Run python publication.py assemble OUT from the workspace to materialize the nine projects together without a Lean Pool checkout. The original library, tests and research retain their own entry points. Do not import both editions of a declaration in the same Lean process.
 
