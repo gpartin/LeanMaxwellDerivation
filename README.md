@@ -9,7 +9,7 @@ conservation. The two quadratures together recover the scaled native energy.
 
 ## Finite packet extension
 
-The [packet library](Packets/MaxwellPackets.lean) now proves a centered update and phase-error bound for finite scalar light packets. [Assumptions, dependencies and verification](Packets/README.md).
+The [packet library](Packets/MaxwellPackets.lean) proves the four continuum equations for finite transverse sums and classifies which of these sums satisfy the native nonlinear update. It also bounds scalar phase error. [Assumptions, dependencies and verification](Packets/README.md).
 
 ## Original axial wave
 

@@ -3,6 +3,25 @@ import MaxwellPackets
 #check MaxwellPackets.lightBand
 #print axioms MaxwellPackets.lightBand
 
+#check MaxwellPackets.packetStep
+#print axioms MaxwellPackets.packetStep
+#check MaxwellPackets.native
+#print axioms MaxwellPackets.native
+#check MaxwellPackets.readout
+#print axioms MaxwellPackets.readout
+#check MaxwellPackets.four
+#print axioms MaxwellPackets.four
+#check MaxwellPackets.densityTest
+#print axioms MaxwellPackets.densityTest
+#check MaxwellPackets.compatible
+#print axioms MaxwellPackets.compatible
+#check MaxwellPackets.pairDensity
+#print axioms MaxwellPackets.pairDensity
+#check MaxwellPackets.crossing
+#print axioms MaxwellPackets.crossing
+#check MaxwellPackets.doubleRejected
+#print axioms MaxwellPackets.doubleRejected
+
 -- Audit every declaration in the downstream module, including unused helpers.
 open Lean Elab Command in
 run_cmd do

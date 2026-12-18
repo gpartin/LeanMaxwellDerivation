@@ -87,6 +87,14 @@ Thus the real detector generally sees only part of the native energy. The two si
 
 The derivation extends the axial wave work by G. D. Partin with AI-assisted formalization. It reuses the C19Core geometry, symbol remainder bounds and reciprocal variation. See [the original source notices](NOTICE.md). Transverse initial data and a face readout are specified. There is no proof of unique mode selection, charged matter coupling, arbitrary packet superposition or general Maxwell evolution on varying backgrounds. The publication directory reproduces all twelve implementation modules for local catalog review. The expanded edition awaits Lean Pool review.
 
-## Finite scalar packet result
+## Finite packet results
 
-[MaxwellPackets.lightBand](Packets/README.md) applies the centered recurrence and phase estimate to a finite scalar mode sum. The original preparation and its vector readout remain unchanged. Extending that readout and the four vector equations to the summed state remains open.
+[MaxwellPackets.lightBand](Packets/README.md) applies the centered recurrence and phase estimate to a finite scalar mode sum. The original preparation and its vector readout remain unchanged. The same package now treats finite vector sums separately.
+
+## Vector packets and the nonlinear test
+
+For any finite list of the prepared transverse modes, `readout` takes the real time difference and spatial curl **after** adding the complex χ waves with real coefficients. It proves convergence at common integer samples approaching the same physical point and time. `four` differentiates the resulting fields along actual coordinate lines. Both divergences vanish and both curl equations hold, including the factor 12. Different directions and frequencies are allowed.
+
+The superposed readout describes a free native solution only if the sum obeys both field laws. With Ψ zero, `packetStep` gives the spring recurrence. The well contributes a radial force proportional to (ρ − 361)⁵χ. By varying the full action, `compatible` proves an exact criterion for these sums. At every site and every middle layer, the squared norm ρ of the **sum**, including interference, must be 361 or zero. The first supplied layer is never a middle layer. A zero field has zero radial force.
+
+For example, take one x-directed wave polarized along y and one y-directed wave polarized along z. Their independent wave numbers need no matching. `pairDensity` gives 361(p² + q²). `crossing` applies with p = 3/5 and q = 4/5, while `doubleRejected` excludes two full amplitudes p = q = 1. These are initial coefficients. There is no runtime normalization. This classifies finite sums in this family. Infinite spectra, matter coupling and general varying backgrounds require separate results.
