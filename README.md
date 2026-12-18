@@ -7,6 +7,10 @@ linear, circular and elliptical real-face polarizations. Its continuum fields
 obey all four vacuum Maxwell equations and local energy and momentum
 conservation. The two quadratures together recover the scaled native energy.
 
+## Finite packet extension
+
+The [packet library](Packets/MaxwellPackets.lean) now proves a centered update and phase-error bound for finite scalar light packets. [Assumptions, dependencies and verification](Packets/README.md).
+
 ## Original axial wave
 
 This project also retains the axial corkscrew wave and its measured Maxwell limit.
@@ -20,8 +24,7 @@ Import `LeanMaxwellDerivation`. In
 family and readout. General sources, interactions and arbitrary backgrounds
 are outside this claim.
 
-The only project dependency is C19Core. Integration with other sectors belongs
-in C19FieldSectors. The proof statements retain their original namespaces.
+The base library depends only on C19Core. The downstream packet package also imports the pinned Lorentz work. The base proof statements retain their original namespaces.
 
 ## Reproduce
 

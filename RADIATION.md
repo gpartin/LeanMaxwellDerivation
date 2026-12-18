@@ -86,3 +86,7 @@ Thus the real detector generally sees only part of the native energy. The two si
 ## Scope and credit
 
 The derivation extends the axial wave work by G. D. Partin with AI-assisted formalization. It reuses the C19Core geometry, symbol remainder bounds and reciprocal variation. See [the original source notices](NOTICE.md). Transverse initial data and a face readout are specified. There is no proof of unique mode selection, charged matter coupling, arbitrary packet superposition or general Maxwell evolution on varying backgrounds. The publication directory reproduces all twelve implementation modules for local catalog review. The expanded edition awaits Lean Pool review.
+
+## Finite scalar packet result
+
+[MaxwellPackets.lightBand](Packets/README.md) applies the centered recurrence and phase estimate to a finite scalar mode sum. The original preparation and its vector readout remain unchanged. Extending that readout and the four vector equations to the summed state remains open.

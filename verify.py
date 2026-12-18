@@ -17,3 +17,10 @@ lines = out.stdout.decode("utf8").splitlines()
 seen = {line.split()[-1] for line in lines if name + "_AUDITED_MODULE " in line}
 if seen != set(modules) or not any(name + "_ENVIRONMENT_AUDIT_PASS" in s for s in lines):
     raise SystemExit("Incomplete audit: " + repr(seen ^ set(modules)))
+
+packets = root / "Packets"
+packet_lake = ["lake"]
+if (packets / ".lake/package-overrides.json").is_file():
+    packet_lake.append("--packages=.lake/package-overrides.json")
+subprocess.run(packet_lake + ["build", "MaxwellPackets"], cwd=packets, check=True)
+subprocess.run(packet_lake + ["env", "lean", "Audit.lean"], cwd=packets, check=True)
