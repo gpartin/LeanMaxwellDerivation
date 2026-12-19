@@ -22,6 +22,26 @@ import MaxwellPackets
 #check MaxwellPackets.doubleRejected
 #print axioms MaxwellPackets.doubleRejected
 
+#check MaxwellPackets.densityOfStep
+#print axioms MaxwellPackets.densityOfStep
+#check MaxwellPackets.Series.samples
+#print axioms MaxwellPackets.Series.samples
+#check MaxwellPackets.Series.step
+#print axioms MaxwellPackets.Series.step
+#check MaxwellPackets.Series.compatible
+#print axioms MaxwellPackets.Series.compatible
+#check MaxwellPackets.Series.signals
+#print axioms MaxwellPackets.Series.signals
+#check MaxwellPackets.Series.readout
+#print axioms MaxwellPackets.Series.readout
+#check MaxwellPackets.Series.derivatives
+#print axioms MaxwellPackets.Series.derivatives
+#check MaxwellPackets.Series.four
+#print axioms MaxwellPackets.Series.four
+
+#check MaxwellPackets.Series.inMedium
+#print axioms MaxwellPackets.Series.inMedium
+
 -- Audit every declaration in the downstream module, including unused helpers.
 open Lean Elab Command in
 run_cmd do
