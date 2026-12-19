@@ -24,6 +24,7 @@ run_cmd do
     "LeanMaxwellDerivation.CenteredMomentum",
     "LeanMaxwellDerivation.Dispersion",
     "LeanMaxwellDerivation.Medium",
+    "LeanMaxwellDerivation.Response",
     "LeanMaxwellDerivation.Selection",
     "LeanMaxwellDerivation.NativeEnergy",
     "LeanMaxwellDerivation.Polarization",
@@ -76,3 +77,8 @@ run_cmd do
 #print axioms LeanEinstein.Wave.hands_unselected
 #print axioms LeanEinstein.Wave.radial_response
 #print axioms LeanEinstein.Wave.unchanged_carrier
+#print axioms LeanEinstein.Wave.Live.response
+#print axioms LeanEinstein.Wave.Live.transfer
+#print axioms LeanEinstein.Wave.Live.unchanged
+#print axioms LeanEinstein.Wave.Live.propagate
+#print axioms LeanEinstein.Wave.Live.observe

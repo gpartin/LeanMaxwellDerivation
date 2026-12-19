@@ -9,9 +9,17 @@ conservation. The two quadratures together recover the scaled native energy and 
 
 [Selection](LeanMaxwellDerivation/Selection.lean) compares two polarizations with equal energy and momentum but opposite signed electric readouts. [Medium](LeanMaxwellDerivation/Medium.lean) proves a restriction on adding matter. Keeping the **complete** vacuum chi wave unchanged for three consecutive layers forces any bounded middle-layer Psi field to vanish. A different chi wave could still give the same observed transverse signal.
 
-## Finite packet extension
+## Packets and live media
 
-The [packet library](Packets/MaxwellPackets.lean) proves the four continuum equations for finite transverse sums and classifies which of these sums satisfy the native nonlinear update. It also bounds scalar phase error. [Assumptions, dependencies and verification](Packets/README.md).
+The [packet library](Packets/MaxwellPackets.lean) proves the four continuum equations for finite transverse sums and classifies which of these sums satisfy the native nonlinear update. It also bounds scalar phase error.
+For summable amplitudes the same density criterion applies to infinite sums.
+The continuum equations require control of the derivatives, and the sampled
+readouts require control of the tails of the differences.
+
+[Response](LeanMaxwellDerivation/Response.lean) derives how a live medium
+changes each real chi component from the two launch layers onward. A detector
+can be compared with an infinite reference packet when the local error bound
+shrinks faster than the sampling scale. [Assumptions, dependencies and verification](Packets/README.md).
 
 ## Original axial wave
 
@@ -25,6 +33,11 @@ Import `LeanMaxwellDerivation`. In
 `measured_fields` and `continuum_maxwell`. These results cover the specified
 family and readout. General sources, interactions and arbitrary backgrounds
 are outside this claim.
+
+[Crossing test](Packets/MaxwellPackets/Balance.lean) gives a freely evolving
+two-mode example where the single-wave energy and momentum identifications
+fail locally. The two magnetic readings partially cancel. The spring
+balance laws retain the interference terms.
 
 The base library depends only on C19Core. The downstream packet package also imports the pinned Lorentz work. The base proof statements retain their original namespaces.
 

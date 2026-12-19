@@ -1,3 +1,7 @@
+import LeanMaxwellDerivation.Response
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.Normed.Group.Tannery
+
 import LeanMaxwellDerivation.Vacuum
 import LeanMaxwellDerivation.Sampling
 import LeanLorentz.NativePacketEvolution
@@ -151,17 +155,20 @@ theorem four (x : V) (t : ℝ) :
 open LeanEinstein.FlatClock (incident)
 
 /-- A necessary radial test at every force-evaluation layer. -/
-theorem densityTest (e : ℝ) (free : Stage1.FreelyEvolves tick (total m a e))
+theorem densityOfStep (q : ℕ → State CubicSite)
+    (emptyAt : ∀ n i, (q n).psi i = c3Zero)
+    (bal : ∀ n i j, (q (n+2)).chi i j - 2*(q (n+1)).chi i j + (q n).chi i j =
+      ((-(2*tick^2):ℝ):ℂ) * scalarC19Laplacian infiniteGeometry (fun l => (q (n+1)).chi l j) i)
+    (free : Stage1.FreelyEvolves tick q)
     (n : ℕ) (i : CubicSite) :
-    density ((total m a e (n+1)).chi i) = 0 ∨ density ((total m a e (n+1)).chi i) = 361 := by
-  let q := total m a e
+    density ((q (n+1)).chi i) = 0 ∨ density ((q (n+1)).chi i) = 361 := by
   let u := c3Zero
   let v := (q (n+1)).chi i
   have he := free n
   rw [← show incident 19 = Stage1.incidentPotential infiniteGeometry from funext fun s => funext fun i => funext fun p => funext fun c => Stage1.incident_is_native s i p c] at he
   obtain ⟨g,hg,hbal⟩ := he i u v
   let mid := q (n+1)
-  have empty (l) : mid.psi l=c3Zero := rfl
+  have empty (l) : mid.psi l=c3Zero := emptyAt _ _
   have wedge0 (l) : wedge (mid.chi l) (mid.psi l)=c3Zero := by
     rw [empty]; funext j; fin_cases j <;> simp [wedge,c3Zero]
   have hd := v37_site_slope 19 mid i u v
@@ -182,9 +189,9 @@ theorem densityTest (e : ℝ) (free : Stage1.FreelyEvolves tick (total m a e))
   have gg := grad.unique hg
   have sec : (fun j => (q (n+2)).chi i j-2*(q (n+1)).chi i j+(q n).chi i j) =
       c3ScaleReal (-(2*tick^2)) (fun j => scalarC19Laplacian infiniteGeometry (fun l => mid.chi l j) i) :=
-    funext (packetStep m a e n i)
+    funext (bal n i)
   have zp : (fun j => (q (n+2)).psi i j-2*(q (n+1)).psi i j+(q n).psi i j)=c3Zero := by
-    funext j; simp [q,total,c3Zero]
+    funext j; simp [emptyAt,c3Zero]
   change c3RealPair (fun j => (q (n+2)).psi i j - 2*(q (n+1)).psi i j + (q n).psi i j) u +
     1*c3RealPair (fun j => (q (n+2)).chi i j - 2*(q (n+1)).chi i j + (q n).chi i j) v + tick^2*g = 0 at hbal
   rw [zp,c3_real_pair_zero_left,sec,c3_real_pair_scale_left,← gg,spring_empty_force_pair] at hbal
@@ -193,8 +200,13 @@ theorem densityTest (e : ℝ) (free : Stage1.FreelyEvolves tick (total m a e))
     linear_combination (19^10 / 3) * hbal
   exact (mul_eq_zero.mp z).imp_right fun h => sub_eq_zero.mp (by simpa using h)
 
+theorem densityTest (e : ℝ) (free : Stage1.FreelyEvolves tick (total m a e))
+    (n : ℕ) (i : CubicSite) :
+    density ((total m a e (n+1)).chi i) = 0 ∨ density ((total m a e (n+1)).chi i) = 361 :=
+  densityOfStep _ (fun _ _ => rfl) (packetStep m a e) free n i
+
 -- Adapt the original vacuum_euler argument to permit zero-density nodes.
-private theorem radial_euler (q : ℕ → State CubicSite) (h : ℝ)
+theorem radial_euler (q : ℕ → State CubicSite) (h : ℝ)
     (emptyAt : ∀ n i, (q n).psi i = c3Zero)
     (denAt : ∀ n i, density ((q (n+1)).chi i) = 0 ∨ density ((q (n+1)).chi i) = 361)
     (bal : ∀ n i j, (q (n+2)).chi i j - 2*(q (n+1)).chi i j + (q n).chi i j =
@@ -290,3 +302,212 @@ theorem doubleRejected (r s e : ℝ) :
 
 end
 end MaxwellPackets
+
+namespace MaxwellPackets.Series
+noncomputable section
+open LeanEinstein LeanEinstein.Wave Filter Topology
+open Stage1Native Stage1Native.SharedAction
+
+variable {I : Type} {k : I → V} (m : (r : I) → Mode (k r)) (a : I → ℝ)
+
+/-- Add the modes before applying any readout or testing the local potential. -/
+def state (e : ℝ) (n : ℕ) : State CubicSite :=
+  ⟨fun _ => c3Zero, fun i j => ∑' r, (a r : ℂ) * (history (m r) e n).chi i j⟩
+
+theorem samples (ha : Summable a) (e : ℝ) (n : ℕ) (i : CubicSite) (j : Fin 3) :
+    HasSum (fun r => (a r : ℂ) * (history (m r) e n).chi i j)
+      ((state m a e n).chi i j) := by
+  apply Summable.hasSum
+  refine Summable.of_norm_bounded (ha.norm.mul_right 19) fun r => ?_
+  rw [norm_mul, Complex.norm_real]
+  apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+  let v := (history (m r) e n).chi i
+  have hv : density v = 361 := carrier_density (m r) _
+  have le : Complex.normSq (v j) ≤ density v :=
+    Finset.single_le_sum (f := fun b => Complex.normSq (v b))
+      (fun b _ => Complex.normSq_nonneg _) (Finset.mem_univ j)
+  rw [hv, Complex.normSq_eq_norm_sq] at le
+  change ‖v j‖ ≤ 19
+  nlinarith
+
+theorem step (ha : Summable a) (e : ℝ) (n : ℕ) (i : CubicSite) (j : Fin 3) :
+    (state m a e (n+2)).chi i j - 2*(state m a e (n+1)).chi i j + (state m a e n).chi i j =
+    ((-(2*tick^2):ℝ):ℂ) * scalarC19Laplacian infiniteGeometry
+      (fun l => (state m a e (n+1)).chi l j) i := by
+  have h := samples m a ha e
+  have hl := ((h (n+2) i j).sub ((h (n+1) i j).mul_left 2)).add (h n i j)
+  have hr := (hasSum_sum (s := Finset.univ) (fun d _ =>
+    ((h (n+1) i j).sub (h (n+1) (infiniteGeometry.neighbor i d) j)).mul_left
+      (c19Weight d : ℂ))).mul_left ((-(2*tick^2):ℝ):ℂ)
+  refine hl.unique (hr.congr_fun fun r => ?_)
+  have he := congrArg (fun z : ℂ => (a r : ℂ) * z) (recurrence (m r) e n i j)
+  dsimp only [scalarC19Laplacian] at he
+  refine Eq.trans ?_ (he.trans ?_)
+  · ring
+  simp only [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun d _ => by ring
+
+theorem compatible (ha : Summable a) (e : ℝ) :
+    Stage1.FreelyEvolves tick (state m a e) ↔
+    ∀ n i, density ((state m a e (n+1)).chi i) = 0 ∨
+      density ((state m a e (n+1)).chi i) = 361 :=
+  ⟨densityOfStep _ (fun _ _ => rfl) (step m a ha e),
+    fun hd => radial_euler _ _ (fun _ _ => rfl) hd (step m a ha e)⟩
+
+def field (f : I → ℝ → V) (x : V) (t : ℝ) : V :=
+  fun j => ∑' r, a r * f r (phase (k r) x t) j
+
+def E := field (k := k) a (fun r => electric (m r))
+def B := field (k := k) a (fun r => magnetic (m r))
+
+def voltage (e : ℝ) (n : ℕ) (i : CubicSite) (j : Fin 3) :=
+  -(((state m a e (n+1)).chi i j).re - ((state m a e n).chi i j).re) / (e*tick)
+
+def face (e : ℝ) (n : ℕ) (i : CubicSite) (b j : Fin 3) :=
+  (((state m a e n).chi (Stage2.CorkscrewMaxwell.shift i b 1) j).re -
+    ((state m a e n).chi i j).re) / e
+
+private theorem spinSum {g : I → Fin 3 → V} {G : Fin 3 → V}
+    (h : ∀ b j, HasSum (fun r => a r * g r b j) (G b j)) (j : Fin 3) :
+    HasSum (fun r => a r * spin (g r) j) (spin G j) := by
+  fin_cases j
+  · exact ((h 1 2).sub (h 2 1)).congr_fun fun _ => mul_sub _ _ _
+  · exact ((h 2 0).sub (h 0 2)).congr_fun fun _ => mul_sub _ _ _
+  · exact ((h 0 1).sub (h 1 0)).congr_fun fun _ => mul_sub _ _ _
+
+theorem signals (ha : Summable a) (e : ℝ) (n : ℕ) (i : CubicSite) (j : Fin 3) :
+    HasSum (fun r => a r * timeSignal (m r) e n i j) (voltage m a e n i j) ∧
+    HasSum (fun r => a r * spin (spatialSignal (m r) e n i) j)
+      (spin (face m a e n i) j) := by
+  have h (p l b) := Complex.hasSum_re (samples m a ha e p l b)
+  have f (b c) : HasSum (fun r => a r * spatialSignal (m r) e n i b c)
+      (face m a e n i b c) := by
+    refine (((h n (Stage2.CorkscrewMaxwell.shift i b 1) c).sub
+      (h n i c)).div_const e).congr_fun fun r => ?_
+    simp [spatialSignal]
+    ring
+  constructor
+  · refine ((((h (n+1) i j).sub (h n i j)).neg).div_const (e*tick)).congr_fun fun r => ?_
+    simp [timeSignal]
+    ring
+  exact spinSum a f j
+
+/-- Uniform summable tails in the measured differences suffice. The statement
+does not assume convergence of either infinite readout. -/
+theorem readout (ha : Summable a) {x : V} {t : ℝ} (s : Samples x t) (j : Fin 3)
+    {u : I → ℝ} (hu : Summable u)
+    (bound : ∀ᶠ l in atTop, ∀ r,
+      ‖a r * timeSignal (m r) (s.e l) (s.layer l) (s.site l) j‖ ≤ u r ∧
+      ‖a r * spin (spatialSignal (m r) (s.e l) (s.layer l) (s.site l)) j‖ ≤ u r) :
+    Tendsto (fun l => voltage m a (s.e l) (s.layer l) (s.site l) j)
+      atTop (𝓝 (E m a x t j)) ∧
+    Tendsto (fun l => spin (face m a (s.e l) (s.layer l) (s.site l)) j)
+      atTop (𝓝 (B m a x t j)) := by
+  have h l := signals m a ha (s.e l) (s.layer l) (s.site l) j
+  constructor
+  · exact (tendsto_tsum_of_dominated_convergence hu
+      (fun r => (sampled_electric s (m r) j).const_mul (a r))
+      (bound.mono fun _ h r => (h r).1)).congr' (Eventually.of_forall fun l => (h l).1.tsum_eq)
+  · exact (tendsto_tsum_of_dominated_convergence hu
+      (fun r => (sampled_magnetic s (m r) j).const_mul (a r))
+      (bound.mono fun _ h r => (h r).2)).congr' (Eventually.of_forall fun l => (h l).2.tsum_eq)
+
+/-- Summability at the base point and uniform control of each line derivative. -/
+def Regular (f : I → ℝ → V) (x : V) (t : ℝ) : Prop :=
+  ∀ j, Summable (fun r => a r * f r (phase (k r) x t) j) ∧
+    ∃ u : I → ℝ, Summable u ∧ ∀ r h d, (d = -freq (k r) ∨ ∃ b, d = k r b) →
+      ‖a r * deriv (fun z => f r (phase (k r) x t + z * d) j) h‖ ≤ u r
+
+theorem derivatives (f : I → ℝ → V) (x : V) (t : ℝ)
+    (hf : ∀ r θ j, DifferentiableAt ℝ (fun y => f r y j) θ)
+    (reg : Regular (k := k) a f x t) :
+    (∀ b j, HasSum (fun r => a r * gradient (k r) (f r) (phase (k r) x t) b j)
+      (grad (field (k := k) a f) x t b j)) ∧
+    (∀ j, HasSum (fun r => a r * dt (k r) (f r) (phase (k r) x t) j)
+      (rate (field (k := k) a f) x t j)) := by
+  have go (d : I → ℝ) (j : Fin 3) (hd : ∀ r, d r = -freq (k r) ∨ ∃ b, d r = k r b) :
+      HasSum (fun r => a r * partialAt (fun y => f r y j) (phase (k r) x t) (d r))
+        (deriv (fun h : ℝ => ∑' r, a r * f r (phase (k r) x t + h * d r) j) 0) := by
+    obtain ⟨h0,u,hu,hb⟩ := reg j
+    let g (r : I) (z : ℝ) := f r (phase (k r) x t + z * d r) j
+    have hg (r : I) (y : ℝ) : DifferentiableAt ℝ (g r) y :=
+      (hf r _ j).comp y (by fun_prop : DifferentiableAt ℝ
+        (fun z : ℝ => phase (k r) x t + z * d r) y)
+    have bound : ∀ r y, ‖a r * deriv (g r) y‖ ≤ u r := fun r y => hb r y _ (hd r)
+    have base : Summable (fun r => a r * g r 0) := by simpa [g] using h0
+    have h := hasDerivAt_tsum (g := fun r y => a r * g r y)
+      (g' := fun r y => a r * deriv (g r) y) hu
+      (fun r y => (hg r y).hasDerivAt.const_mul _) bound base 0
+    exact h.deriv.symm ▸ (Summable.of_norm_bounded hu (fun r => bound r 0)).hasSum
+  constructor
+  · intro b j
+    simp only [grad, field, fun r h => (phase_lines (k r) x t h b).1]
+    exact go (fun r => k r b) j (fun _ => Or.inr ⟨b,rfl⟩)
+  · intro j
+    simp only [rate, field, fun r h => (phase_lines (k r) x t h 0).2]
+    exact go (fun r => -freq (k r)) j (fun _ => Or.inl rfl)
+
+theorem four (x : V) (t : ℝ)
+    (he : Regular (k := k) a (fun r => electric (m r)) x t)
+    (hb : Regular (k := k) a (fun r => magnetic (m r)) x t) :
+    trace3 (grad (E m a) x t) = 0 ∧
+    trace3 (grad (B m a) x t) = 0 ∧
+    (∀ j, rate (B m a) x t j = -spin (grad (E m a) x t) j) ∧
+    (∀ j, rate (E m a) x t j = 12 * spin (grad (B m a) x t) j) := by
+  obtain ⟨ge,te⟩ := derivatives (k := k) a _ x t
+    (fun r θ j => (electric_deriv (m r) θ j).differentiableAt) he
+  obtain ⟨gb,tb⟩ := derivatives (k := k) a _ x t
+    (fun r θ j => (magnetic_deriv (m r) θ j).differentiableAt) hb
+  have hv (r : I) := vacuum (m r) (phase (k r) x t)
+  refine ⟨?_,?_,?_,?_⟩
+  · refine (((ge 0 0).add (ge 1 1)).add (ge 2 2)).unique (hasSum_zero.congr_fun fun r => ?_)
+    rw [← mul_add, ← mul_add]
+    exact mul_eq_zero_of_right _ (hv r).1
+  · refine (((gb 0 0).add (gb 1 1)).add (gb 2 2)).unique (hasSum_zero.congr_fun fun r => ?_)
+    rw [← mul_add, ← mul_add]
+    exact mul_eq_zero_of_right _ (hv r).2.1
+  · intro j
+    refine (tb j).unique ((spinSum a ge j).neg.congr_fun fun r => ?_)
+    rw [(hv r).2.2.1 j, mul_neg]
+    rfl
+  · intro j
+    refine (te j).unique (((spinSum a gb j).mul_left 12).congr_fun fun r => ?_)
+    rw [(hv r).2.2.2 j, mul_left_comm]
+    rfl
+
+/-- A changing medium may realize the same continuum signals. Only the local
+envelope on the sampled windows has to be small compared with the spacing. -/
+theorem inMedium (ha : Summable a) {x : V} {t : ℝ} (s : Samples x t) (j : Fin 3)
+    {u : I → ℝ} (hu : Summable u)
+    (bound : ∀ᶠ l in atTop, ∀ r,
+      ‖a r * timeSignal (m r) (s.e l) (s.layer l) (s.site l) j‖ ≤ u r ∧
+      ‖a r * spin (spatialSignal (m r) (s.e l) (s.layer l) (s.site l)) j‖ ≤ u r)
+    (q : ℕ → Live.Path) (free : ∀ l, Stage1.FreelyEvolves tick (q l))
+    (v w : ℕ → CubicSite → ℝ) (f : ℕ → ℕ → CubicSite → ℝ)
+    (first : ∀ l i b, |Live.err (q l) (state m a (s.e l)) 0 i b| ≤ v l i)
+    (second : ∀ l i b, |Live.err (q l) (state m a (s.e l)) 1 i b| ≤ w l i)
+    (force : ∀ l n i b, |Live.load (q l (n+1)) i b| ≤ f l n i)
+    (r : ℕ → ℝ)
+    (window : ∀ l, Live.Window (Live.envelope (v l) (w l) (f l)) (s.layer l) (s.site l) (r l))
+    (small : Tendsto (fun l => r l / s.e l) atTop (𝓝 0)) :
+    Tendsto (fun l => Live.electricSample (q l) (s.e l) (s.layer l) (s.site l) j)
+      atTop (𝓝 (E m a x t j)) ∧
+    Tendsto (fun l => Live.magneticSample (q l) (s.e l) (s.layer l) (s.site l) j)
+      atTop (𝓝 (B m a x t j)) := by
+  have h l := Live.observe (Live.propagate (free l) (p := state m a (s.e l))
+    (step m a ha (s.e l)) (first l) (second l) (force l)) (s.positive l) (window l) j
+  have approx {a b : ℕ → ℝ} {z : ℝ} (hb : Tendsto b atTop (𝓝 z)) (c : ℝ)
+      (d : ∀ l, |a l - b l| ≤ c * (r l / s.e l)) : Tendsto a atTop (𝓝 z) := by
+    have hz : Tendsto (fun l => c * (r l / s.e l)) atTop (𝓝 0) := by
+      simpa using small.const_mul c
+    have lwr : Tendsto (fun l => b l - c * (r l / s.e l)) atTop (𝓝 z) := by
+      simpa using hb.sub hz
+    have upr : Tendsto (fun l => b l + c * (r l / s.e l)) atTop (𝓝 z) := by
+      simpa using hb.add hz
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le lwr upr
+      (fun l => by linarith [(abs_le.mp (d l)).1]) (fun l => by linarith [(abs_le.mp (d l)).2])
+  have base := readout m a ha s j hu bound
+  exact ⟨approx base.1 38 (fun l => (h l).1),approx base.2 4 (fun l => (h l).2)⟩
+
+end
+end MaxwellPackets.Series

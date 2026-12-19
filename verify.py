@@ -22,5 +22,5 @@ packets = root / "Packets"
 packet_lake = ["lake"]
 if (packets / ".lake/package-overrides.json").is_file():
     packet_lake.append("--packages=.lake/package-overrides.json")
-subprocess.run(packet_lake + ["build", "MaxwellPackets"], cwd=packets, check=True)
+subprocess.run(packet_lake + ["build", "MaxwellPackets", "MaxwellPackets.Balance"], cwd=packets, check=True)
 subprocess.run(packet_lake + ["env", "lean", "Audit.lean"], cwd=packets, check=True)
