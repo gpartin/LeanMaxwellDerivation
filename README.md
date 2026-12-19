@@ -34,6 +34,11 @@ Import `LeanMaxwellDerivation`. In
 family and readout. General sources, interactions and arbitrary backgrounds
 are outside this claim.
 
+[Crossing test](Packets/MaxwellPackets/Balance.lean) gives a freely evolving
+two-mode example where the single-wave energy and momentum identifications
+fail locally. The two magnetic readings partially cancel. The spring
+balance laws retain the interference terms.
+
 The base library depends only on C19Core. The downstream packet package also imports the pinned Lorentz work. The base proof statements retain their original namespaces.
 
 ## Reproduce

@@ -1,4 +1,4 @@
-import MaxwellPackets
+import MaxwellPackets.Balance
 
 #check MaxwellPackets.lightBand
 #print axioms MaxwellPackets.lightBand
@@ -42,18 +42,35 @@ import MaxwellPackets
 #check MaxwellPackets.Series.inMedium
 #print axioms MaxwellPackets.Series.inMedium
 
--- Audit every declaration in the downstream module, including unused helpers.
+#print axioms MaxwellPackets.Balance.work
+#print axioms MaxwellPackets.Balance.reverseFlux
+#print axioms MaxwellPackets.Balance.transport
+#print axioms MaxwellPackets.Balance.reverseFlow
+#print axioms MaxwellPackets.Balance.centered
+#print axioms MaxwellPackets.Balance.coupled
+#print axioms MaxwellPackets.Balance.reference
+#print axioms MaxwellPackets.Balance.packet
+#print axioms MaxwellPackets.Balance.full
+#print axioms MaxwellPackets.Balance.free
+#print axioms MaxwellPackets.Balance.actual
+#print axioms MaxwellPackets.Balance.nativeLimit
+#print axioms MaxwellPackets.Balance.mismatch
+#print axioms MaxwellPackets.Balance.gap
+#print axioms MaxwellPackets.Balance.opposite
+
+-- Audit both modules, including unused helpers.
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  let idx := env.header.moduleNames.idxOf `MaxwellPackets
-  if idx >= env.header.moduleNames.size then throwError "Missing packet module"
-  let names := env.header.moduleData[idx]!.constNames
-  if names.isEmpty then throwError "Empty packet module"
-  for name in names do
-    let some info := env.find? name | throwError "Missing declaration {name}"
-    if let .axiomInfo _ := info then throwError "Declared axiom {name}"
-    for ax in ← Lean.collectAxioms name do
-      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
-        throwError "Forbidden dependency {ax} in {name}"
-  logInfo m!"MaxwellPackets audited {names.size} declarations"
+  for modName in [`MaxwellPackets, `MaxwellPackets.Balance] do
+    let idx := env.header.moduleNames.idxOf modName
+    if idx >= env.header.moduleNames.size then throwError "Missing packet module"
+    let names := env.header.moduleData[idx]!.constNames
+    if names.isEmpty then throwError "Empty packet module"
+    for name in names do
+      let some info := env.find? name | throwError "Missing declaration {name}"
+      if let .axiomInfo _ := info then throwError "Declared axiom {name}"
+      for ax in ← Lean.collectAxioms name do
+        unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+          throwError "Forbidden dependency {ax} in {name}"
+    logInfo m!"{modName} audited {names.size} declarations"
