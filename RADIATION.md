@@ -98,3 +98,15 @@ For any finite list of the prepared transverse modes, `readout` takes the real t
 The superposed readout describes a free native solution only if the sum obeys both field laws. With Ψ zero, `packetStep` gives the spring recurrence. The well contributes a radial force proportional to (ρ − 361)⁵χ. By varying the full action, `compatible` proves an exact criterion for these sums. At every site and every middle layer, the squared norm ρ of the **sum**, including interference, must be 361 or zero. The first supplied layer is never a middle layer. A zero field has zero radial force.
 
 For example, take one x-directed wave polarized along y and one y-directed wave polarized along z. Their independent wave numbers need no matching. `pairDensity` gives 361(p² + q²). `crossing` applies with p = 3/5 and q = 4/5, while `doubleRejected` excludes two full amplitudes p = q = 1. These are initial coefficients. There is no runtime normalization. This classifies finite sums in this family. Infinite spectra, matter coupling and general varying backgrounds require separate results.
+
+## Centered momentum of a single carrier
+
+[CenteredMomentum](LeanMaxwellDerivation/CenteredMomentum.lean) uses native chi samples. Pair the centered time difference with the negative centered difference along each axis using the real inner product. The four squared chords in `nativeMomentum` implement this pairing. For the exact carrier the result in component j is
+
+```text
+P_j = strength * sin(phaseStep) / tick * sin(e k_j)
+```
+
+Here e is the refinement parameter. The energy from NativeEnergy and this momentum density are independent of center and layer for this family. After dividing each by e squared and taking e to zero, `joint_limit` recovers the sum of the Maxwell densities at two phases separated by a quarter cycle. The observation locations and layers may vary with refinement. The finite expression retains the lattice sine factors.
+
+This argument makes no identification with total momentum of an infinite plane wave. It does not prove a local momentum flux law for an arbitrary nonlinear history, a unique Noether current, or conservation for interfering packets.

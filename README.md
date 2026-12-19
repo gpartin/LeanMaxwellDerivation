@@ -5,7 +5,7 @@ nonzero wave vector. Start with LeanEinstein.Wave.every_wavevector in
 LeanMaxwellDerivation/Radiation.lean. The new prepared vacuum family has
 linear, circular and elliptical real-face polarizations. Its continuum fields
 obey all four vacuum Maxwell equations and local energy and momentum
-conservation. The two quadratures together recover the scaled native energy.
+conservation. The two quadratures together recover the scaled native energy and [centered momentum density](LeanMaxwellDerivation/CenteredMomentum.lean) of the exact carrier. The comparison uses both quadratures. A general nonlinear momentum conservation law remains open.
 
 ## Finite packet extension
 
