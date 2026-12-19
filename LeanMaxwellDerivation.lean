@@ -1,2 +1,5 @@
 import LeanMaxwellDerivation.Maxwell
 import LeanMaxwellDerivation.Radiation
+import LeanMaxwellDerivation.CenteredMomentum
+import LeanMaxwellDerivation.Selection
+import LeanMaxwellDerivation.Medium

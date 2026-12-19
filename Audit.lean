@@ -21,7 +21,10 @@ run_cmd do
     "LeanMaxwellDerivation.Corkscrew",
     "LeanMaxwellDerivation.Maxwell",
     "LeanMaxwellDerivation.Carrier",
+    "LeanMaxwellDerivation.CenteredMomentum",
     "LeanMaxwellDerivation.Dispersion",
+    "LeanMaxwellDerivation.Medium",
+    "LeanMaxwellDerivation.Selection",
     "LeanMaxwellDerivation.NativeEnergy",
     "LeanMaxwellDerivation.Polarization",
     "LeanMaxwellDerivation.Radiation",
@@ -67,3 +70,9 @@ run_cmd do
 #print axioms LeanEinstein.Wave.samples_exist
 #print axioms LeanEinstein.Wave.sampled_electric
 #print axioms LeanEinstein.Wave.sampled_magnetic
+
+#print axioms LeanEinstein.Wave.centered_invariant
+#print axioms LeanEinstein.Wave.joint_limit
+#print axioms LeanEinstein.Wave.hands_unselected
+#print axioms LeanEinstein.Wave.radial_response
+#print axioms LeanEinstein.Wave.unchanged_carrier
