@@ -7,6 +7,8 @@ linear, circular and elliptical real-face polarizations. Its continuum fields
 obey all four vacuum Maxwell equations and local energy and momentum
 conservation. The two quadratures together recover the scaled native energy and [centered momentum density](LeanMaxwellDerivation/CenteredMomentum.lean) of the exact carrier. The comparison uses both quadratures. A general nonlinear momentum conservation law remains open.
 
+[Selection](LeanMaxwellDerivation/Selection.lean) compares two polarizations with equal energy and momentum but opposite signed electric readouts. [Medium](LeanMaxwellDerivation/Medium.lean) proves a restriction on adding matter. Keeping the **complete** vacuum chi wave unchanged for three consecutive layers forces any bounded middle-layer Psi field to vanish. A different chi wave could still give the same observed transverse signal.
+
 ## Finite packet extension
 
 The [packet library](Packets/MaxwellPackets.lean) proves the four continuum equations for finite transverse sums and classifies which of these sums satisfy the native nonlinear update. It also bounds scalar phase error. [Assumptions, dependencies and verification](Packets/README.md).

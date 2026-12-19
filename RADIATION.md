@@ -85,7 +85,7 @@ Thus the real detector generally sees only part of the native energy. The two si
 
 ## Scope and credit
 
-The derivation extends the axial wave work by G. D. Partin with AI-assisted formalization. It reuses the C19Core geometry, symbol remainder bounds and reciprocal variation. See [the original source notices](NOTICE.md). Transverse initial data and a face readout are specified. There is no proof of unique mode selection, charged matter coupling, arbitrary packet superposition or general Maxwell evolution on varying backgrounds. The publication directory reproduces all twelve implementation modules for local catalog review. The expanded edition awaits Lean Pool review.
+The derivation extends the axial wave work by G. D. Partin with AI-assisted formalization. It reuses the C19Core geometry, symbol remainder bounds and reciprocal variation. See [the original source notices](NOTICE.md). Transverse initial data and a face readout are specified. There is no proof of unique mode selection, charged matter coupling, arbitrary packet superposition or general Maxwell evolution on varying backgrounds. Public catalog revisions are separate from the local extensions below.
 
 ## Finite packet results
 
@@ -110,3 +110,19 @@ P_j = strength * sin(phaseStep) / tick * sin(e k_j)
 Here e is the refinement parameter. The energy from NativeEnergy and this momentum density are independent of center and layer for this family. After dividing each by e squared and taking e to zero, `joint_limit` recovers the sum of the Maxwell densities at two phases separated by a quarter cycle. The observation locations and layers may vary with refinement. The finite expression retains the lattice sine factors.
 
 This argument makes no identification with total momentum of an infinite plane wave. It does not prove a local momentum flux law for an arbitrary nonlinear history, a unique Noether current, or conservation for interfering packets.
+
+## What the measurements distinguish
+
+[Selection](LeanMaxwellDerivation/Selection.lean) compares two exact preparations with equal nonzero wavevector, equal bias and opposite handedness. All site energies and all three centered momentum components agree. The signed area spanned by two electric readings a quarter cycle apart in the same oriented frame has opposite signs. This is an ambiguity in the energy and momentum data. The two initial states differ.
+
+## What adding matter must change
+
+[Medium](LeanMaxwellDerivation/Medium.lean) tests the full freely evolving pair against a radial chi variation. The resulting `radial_response` retains the direct spring, flat well, local Psi density and the signed area contribution from the directed bonds. If the complete chi field agrees everywhere with the vacuum carrier for three successive layers, the spring accounts for the whole centered difference and the well vanishes. At the middle layer the remaining balance is
+
+```text
+361 density(Psi_i) + (2/361) areaLoad_i = 0.
+```
+
+A single site's signed area load could be negative. For the whole infinite lattice let M be the finite supremum of Psi density. The complex area identity bounds each squared area by 361 M. The C19 weights sum to 24, so the load at every site is at least -24 times 361 M. The balance now bounds every density by 48 M / 361. Taking the supremum forces M = 0 even when no site attains it.
+
+Thus `unchanged_carrier` rules out superposing bounded nonzero Psi on this exact three-layer chi history. The theorem permits another medium with changed chi and the same optical readout. It gives no general obstruction to light traveling through matter.

@@ -23,6 +23,8 @@ run_cmd do
     "LeanMaxwellDerivation.Carrier",
     "LeanMaxwellDerivation.CenteredMomentum",
     "LeanMaxwellDerivation.Dispersion",
+    "LeanMaxwellDerivation.Medium",
+    "LeanMaxwellDerivation.Selection",
     "LeanMaxwellDerivation.NativeEnergy",
     "LeanMaxwellDerivation.Polarization",
     "LeanMaxwellDerivation.Radiation",
@@ -71,3 +73,6 @@ run_cmd do
 
 #print axioms LeanEinstein.Wave.centered_invariant
 #print axioms LeanEinstein.Wave.joint_limit
+#print axioms LeanEinstein.Wave.hands_unselected
+#print axioms LeanEinstein.Wave.radial_response
+#print axioms LeanEinstein.Wave.unchanged_carrier
