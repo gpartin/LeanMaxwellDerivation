@@ -41,6 +41,15 @@ balance laws retain the interference terms.
 
 The base library depends only on C19Core. The downstream packet package also imports the pinned Lorentz work. The base proof statements retain their original namespaces.
 
+## Reusable balance package
+
+`LeanMaxwellDerivation/BalancePackage.lean` packages the existing prepared-wave
+results into one interface containing nonnegative energy, the energy-momentum
+relation, directed Poynting transport, normal stress, and signed polarization
+handedness. It is still a prepared single-carrier theorem: nonlinear
+superposition and propagation through arbitrary populated backgrounds remain
+separate gates.
+
 ## Reproduce
 
 Install elan and Python 3.10 or later. From the repository root run

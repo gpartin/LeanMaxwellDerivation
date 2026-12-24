@@ -9,6 +9,7 @@ import LeanMaxwellDerivation
 import LeanMaxwellDerivation.ApprovedLight
 import LeanMaxwellDerivation.Corkscrew
 import LeanMaxwellDerivation.Maxwell
+import LeanMaxwellDerivation.BalancePackage
 
 open Lean Meta Elab Command
 
@@ -32,6 +33,7 @@ run_cmd do
     "LeanMaxwellDerivation.Sampling",
     "LeanMaxwellDerivation.Readout",
     "LeanMaxwellDerivation.Transport",
+    "LeanMaxwellDerivation.BalancePackage",
     "LeanMaxwellDerivation.Vacuum"]
   let env ← getEnv
   for m in expected do
