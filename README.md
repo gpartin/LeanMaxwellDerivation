@@ -1,5 +1,13 @@
 # LeanMaxwellDerivation
 
+## Research paper
+
+Greg D. Partin (2026). *Source-free Maxwell waves and nonlinear packet compatibility from a two-field C19 lattice action: A machine-checked derivation of optical transport and its local energy limits*, version 1.0. [PDF](paper/C19-Maxwell-Preprint-v1.pdf) · [LaTeX source](paper/C19-Maxwell-Preprint-v1.tex). Zenodo. [DOI 10.5281/zenodo.25642124](https://doi.org/10.5281/zenodo.25642124).
+
+The paper documents the seven headline declarations in the verified [C19 Maxwell project](https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-maxwell.yaml) at source commit `880d86a25bf6af6e7746e4ba72f451f371d12b4a`, accepted in [PR #1396](https://github.com/LeanPool/lean-pool/pull/1396) and [PR #1443](https://github.com/LeanPool/lean-pool/pull/1443). It separates the prepared-wave results, packet compatibility and crossing energy diagnostic from universal nonlinear or experimental claims.
+
+The manuscript and LaTeX source carry their [paper-specific license](paper/NOTICE.md), separate from the MIT code license.
+
 [Three-dimensional radiation](RADIATION.md) extends the axial result to every
 nonzero wave vector. Start with LeanEinstein.Wave.every_wavevector in
 LeanMaxwellDerivation/Radiation.lean. The new prepared vacuum family has

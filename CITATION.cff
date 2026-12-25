@@ -10,3 +10,16 @@ repository-code: "https://github.com/gpartin/LeanMaxwellDerivation"
 keywords:
   - "Lean 4"
   - "formal verification"
+preferred-citation:
+  type: report
+  title: 'Source-free Maxwell waves and nonlinear packet compatibility from a two-field
+    C19 lattice action: A machine-checked derivation of optical transport and its
+    local energy limits'
+  authors:
+  - family-names: Partin
+    given-names: Greg D.
+    orcid: https://orcid.org/0009-0004-0327-6528
+  year: 2026
+  version: '1.0'
+  doi: 10.5281/zenodo.25642124
+  url: https://doi.org/10.5281/zenodo.25642124

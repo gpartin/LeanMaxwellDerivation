@@ -1,0 +1,177 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eps}{\varepsilon}
+\title{\textbf{Source-free Maxwell waves and nonlinear packet compatibility from a two-field C19 lattice action}\\[3pt]\large A machine-checked derivation of optical transport and its local energy limits}
+\author{Greg D. Partin\\Emergent Physics Lab\\ORCID \href{https://orcid.org/0009-0004-0327-6528}{0009-0004-0327-6528}}
+\date{25 December 2026 \quad Research preprint, version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a reciprocal cubic lattice with complex three-component matter and regulator fields. From the unchanged native action we construct a vacuum history for each nonzero wave vector and an admitted pair of transverse semiaxes. The real-face sampled fields approach vacuum Maxwell fields at fixed macroscopic coordinates and obey energy and momentum conservation in the limit. A second, complementary quadrature recovers the limiting local native energy of a single carrier. For a family of finite or absolutely summable transverse superpositions, exact native free evolution is equivalent to a pointwise condition: the combined squared regulator magnitude must be zero or 361 at every intermediate layer. This condition is not implied by linear Maxwell superposition. An exact two-wave crossing provides a counterexample to the single-carrier local energy identification, while retaining the lattice spring balance law. Seven headline declarations are machine checked in Lean 4 and integrated in LeanPool. The result is restricted to the preparations, readouts, and regularity assumptions stated below; neither charged-source coupling nor universal nonlinear optical propagation is established.
+\end{abstract}
+
+\section{Native action and centered dynamics}
+The C19 model is a synchronous lattice on $\Z^3$. The two fields $\Psi_i,\chi_i\in\C^3$ have equal kinetic coefficients, regulator scale $\chi_0=19$, and time tick $h=1/19$. Let $N$ contain the six axis offsets with weight 2 and twelve face-diagonal offsets with weight 1, both directions included. Thus $\sum_{d\in N}w_d=24$. In the Euclidean representation of the exterior area, write $W_i=\chi_i\times\Psi_i$. Define $p_i=\norm{\Psi_i}^2$, $r_i=\norm{\chi_i}^2$. On finite reciprocal grids the potential is
+\begin{align}
+V={}&\sum_i\left[\frac{(r_i-361)^6}{4\cdot19^8}+\frac{r_ip_i}{2}+\frac{p_i^2}{4}\right]\nonumber\\
+&+\sum_{i,d\in N}\frac{w_d}{2}\left(\norm{\chi_{i+d}-\chi_i}^2+\frac{\norm{W_{i+d}-W_i}^2}{361}\right).
+\label{eq:V}
+\end{align}
+The kinetic energy is the half sum of squared velocities of the two complex triples (all real coordinates). The directed sum doubles the incident spring response; it is not a sum over unordered edges. The infinite-grid statements use the local incident variation rather than a finite total energy of an infinite carrier. Set
+\[
+G_i=\sum_d w_d(W_i-W_{i+d}),\quad H_i=\sum_d w_d(\chi_i-\chi_{i+d}).
+\]
+With a star denoting componentwise conjugation, the acceleration equations are
+\begin{align}
+a_{\Psi,i}&=-(r_i+p_i)\Psi_i-\frac{2}{361}(G_i\times\chi_i^*),\\
+a_{\chi,i}&=-\left[p_i+\frac{3(r_i-361)^5}{19^8}\right]\chi_i
+-\frac{2}{361}(\Psi_i^*\times G_i)-2H_i.
+\end{align}
+The centered update $q^{n+1}=2q^n-q^{n-1}+h^2 a(q^n)$ uses these accelerations for the joint state $q=(\Psi,\chi)$. The force representation and the reciprocal variation are inherited from the shared C19 action library, rather than a separate electromagnetic action. The Stage-2 construction \cite{clock} treated a particular axial circular wave. The present proof extends the prepared vacuum family in three dimensions and investigates its nonlinear packet closure.
+
+\section{Exact prepared carriers}
+Let $k\in\R^3$ be nonzero, $d=k/\norm{k}$, and choose an oriented orthonormal transverse frame $(X,Y)$ perpendicular to $d$. For signed semiaxes $a,b$ with $a>0$ and $a^2+b^2\le361$, put
+\[
+u=aX,\quad v=bY,\quad w=\sqrt{361-a^2-b^2}\,d,\quad
+A(\theta)=w+u\cos\theta+v\sin\theta,\quad T(\theta)=A'(\theta).
+\]
+The carrier at lattice site $i$ and layer $n$ is
+\begin{equation}
+\Psi_i^n=0,\quad \chi_i^n=A(\theta)-\mathrm{i}T(\theta),\quad
+\theta=\eps k\cdot i-n\varphi_\eps .
+\label{eq:carrier}
+\end{equation}
+Orthogonality gives $\norm{\chi}^2=\norm{A}^2+\norm{T}^2=361$, even for unequal nonzero semiaxes. A real elliptical trajectory alone would not generally keep the radius fixed. This complex preparation ensures zero radial force and zero matter and area loads. It remains a native solution without a per-step reset.
+
+The reciprocal C19 spring has symbol
+\[
+\sigma(p)=\sum_{d'\in N}w_{d'}\abs{1-e^{\mathrm{i}p\cdot d'}}^2.
+\]
+The exact centered phase is chosen on the principal branch,
+\begin{equation}
+ 2(1-\cos\varphi_\eps)=h^2\sigma(\eps k).
+\label{eq:disp}
+\end{equation}
+Since $0\le\sigma\le96$ and $h=1/19$, the inverse cosine is real. Reciprocal offsets cancel odd powers in the small-momentum expansion. The second moment of the stencil is $12 I$, so $\sigma(p)=12\norm p^2+O(\norm p^4)$, giving $\varphi_\eps/(\eps h)\to\Omega=\sqrt{12}\norm{k}$ for positive $\eps\to0$. The exact native dispersion is generally direction-dependent at finite spacing; the isotropic limit is not exact Lorentz covariance.
+
+\section{Measured fields and continuum transport}
+The optical readout uses the real part of $\chi$, not a new electromagnetic state. Define its electric component by the negative forward time difference divided by $\eps h$ and its magnetic component by the curl of three forward face differences divided by $\eps$. Suppose $\eps_j>0$ tends to zero and $\eps_j i_j\to x$, $\eps_jh n_j\to t$ with $t\ge0$. The code constructs admissible integer sampling sequences and proves convergence along any such sequence. The limiting fields are
+\begin{equation}
+  E(x,t)=\Omega T(\theta),\qquad
+  B(x,t)=k\times T(\theta),\qquad
+  \theta=k\cdot x-\Omega t.
+\label{eq:max}
+\end{equation}
+These definitions are a stated calibration of readouts in model units. Since $k\cdot T=0$ and $\Omega^2=12\norm{k}^2$, differentiation yields
+\[
+\nabla\cdot E=0,\quad \nabla\cdot B=0,\quad
+\partial_t B=-\nabla\times E,\quad \partial_t E=12\nabla\times B.
+\]
+The axial predecessor additionally checks exact staggered difference laws for its own real circular launch; the general directional Maxwell statement is a limit theorem. The components of $E$ in the transverse frame are $(-\Omega a\sin\theta,\Omega b\cos\theta)$. They give linear polarization for $b=0$, circular for $\abs b=a$, and elliptical otherwise. The determinant of quarter-phase readings in that frame is $\Omega^2 ab$, with the sign changing on reversal of $b$. This is a polarization result, not a detector model.
+
+Use vacuum units where electric energy coefficient is one. Set
+\begin{align}
+ {\cal U}&=(\norm E^2+12\norm B^2)/2,& g&=E\times B,&
+ {\cal S}&=12g,\\
+ \Pi_{ij}&={\cal U}\delta_{ij}-E_iE_j-12B_iB_j .
+\end{align}
+The transverse relation gives equal electric and magnetic energies. With $d=k/\norm k$ and $\Omega>0$,
+\[
+ g=\frac{{\cal U}}{\sqrt{12}}d,\qquad
+ {\cal S}=\sqrt{12}{\cal U}d,\qquad \Pi d={\cal U}d .
+\]
+Flux and momentum vanish at zero energy density and point along $d$ when it is positive. The continuum fields satisfy $\partial_t{\cal U}+\nabla\cdot{\cal S}=0$ and $\partial_tg_i+\sum_j\partial_j\Pi_{ij}=0$. The claims concern measured densities and fluxes. Radiation pressure on a real material wall has not been derived.
+
+\section{The complementary quadrature}
+The native site diagnostic consists of the forward kinetic energy and the instantaneous directed spring energy associated with that site. For the carrier, the variation of its constant bias vanishes, while the two oscillatory directions have total strength $a^2+b^2$. The exact chord identity, together with \eqref{eq:disp}, makes each of these energies $\sigma(\eps k)(a^2+b^2)/2$. Thus
+\begin{equation}
+\lim_{\eps\to0}\frac{K_i+V_i}{\eps^2}
+=\Omega^2(a^2+b^2)
+={\cal U}(\theta)+{\cal U}(\theta-\pi/2).
+\label{eq:quad}
+\end{equation}
+The site and layer are fixed in the headline limiting statement. The second real optical channel corresponds to the quadrature of the same complex carrier, not a second independent physical photon. The energy diagnostic is different from the exact two-layer spring balance below. In particular, \eqref{eq:quad} is not a general assertion that a single real-face observation captures the full native energy.
+
+\section{The nonlinear superposition criterion}
+On $\Psi=0$ the linear spring recurrence is exact if the only additional force, proportional to $(\norm\chi^2-361)^5\chi$, vanishes. Each carrier in \eqref{eq:carrier} separately obeys the spring recurrence. Let $\chi_i^n=\sum_{\alpha}c_\alpha\chi_{\alpha,i}^n$ for real coefficients $c_\alpha$, with either a finite index set or $\sum_\alpha\abs{c_\alpha}<\infty$. Uniform bounds $\abs{\chi_{\alpha,j}}\le 19$ ensure absolute convergence in each component and permit termwise application of the finite-stencil recurrence. Since the matter field remains zero, the full nonlinear update holds for the combined state if and only if
+\begin{equation}
+ \norm{\chi_i^{n+1}}^2\in\{0,361\}\quad\text{for every }n\ge0,\;i\in\Z^3.
+\label{eq:compat}
+\end{equation}
+This test uses the combined magnitude, including its interference terms. The first supplied layer need not be a middle layer. Necessity follows because a scalar multiple of a nonzero complex triple vanishes only if the scalar vanishes; sufficiency follows by substituting the spring solution in both native equations. This is a characterization within the specified transverse family, not a general classifier of all two-field states.
+
+Finite sums of the continuum optical fields always satisfy the linear Maxwell equations. Infinite sums require additional regularity and derivative bounds to interchange differentiation and summation, and an eventual summable majorant on the weighted sampled differences is required to pass to the readout limits. Absolute summability of amplitudes alone does not imply convergence of derivative measurements.
+
+For two carriers with orthogonal native coordinates, the combined magnitude can be constant, $\norm\chi^2=361(c_1^2+c_2^2)$. The proof includes the prepared weights $c_1=3/5,c_2=4/5$, which satisfy \eqref{eq:compat}, and rejects two unscaled full-amplitude waves, $c_1=c_2=1$, for which the magnitude is 722. No normalization is performed during evolution. This is a mathematical distinction between linear optical superposition and exact nonlinear native evolution.
+
+\section{A crossing counterexample and exact balance}
+The accepted crossing theorem uses two pure cosine carriers, one propagating along $x$ with regulator polarization along $y$ and the other along $y$ with polarization along $x$. Their wave numbers have magnitude one and their native polarizations are orthogonal. The amplitudes $3/5$ and $4/5$ keep the combined squared magnitude at 361 for every site and layer. The optical magnetic readouts point in opposite directions. The two quadrature energies are evaluated at $x=0$ and $x=(-\pi/2,-\pi/2,0)$ at common time zero. For fixed lattice site and layer,
+\[
+\lim_{\eps\to0}\frac{K_i+V_i}{\eps^2}=4332,\qquad
+ {\cal U}(0,0)+{\cal U}((-\pi/2,-\pi/2,0),0)=2252.64.
+\]
+Their difference is exactly $51984/25=2079.36$, or 48 percent of the native local diagnostic. The result is a counterexample to extending \eqref{eq:quad} to arbitrary compatible packets. It is not measured energy loss; the physical comparison, spatial averaging and detector selection are distinct questions.
+
+The formal package derives the local spring balance for a real signal $u_i^n$ obeying
+\[
+u_i^{n+2}-2u_i^{n+1}+u_i^n=2h^2\sum_d w_d D_d u_i^{n+1}-h^2f_i^n,
+\quad D_du_i^n=u_{i+d}^n-u_i^n.
+\]
+For the two-layer energy $\mathcal E_i^n=(u_i^{n+1}-u_i^n)^2/2+(h^2/2)\sum_d w_dD_du_i^nD_du_i^{n+1}$, set $\tau_i^n=u_i^{n+2}-u_i^n$ and
+\[
+F_{i,d}^n=\frac{h^2w_d}{2}D_du_i^{n+1}(\tau_i^n+\tau_{i+d}^n).
+\]
+Then
+\[
+\mathcal E_i^{n+1}-\mathcal E_i^n=\sum_d F_{i,d}^n-\frac{h^2}{2}f_i^n\tau_i^n,
+\qquad F_{i+d,-d}^n=-F_{i,d}^n .
+\]
+The interference terms are retained by applying the identity to the total signal. The analogous bilinear translation balance follows from pairing the spring equations at two sites. For coupled histories $f$ is supplied by the projected native load; for a free packet reference it is zero. These exact difference identities are not a proof of a general nonlinear conserved Hamiltonian or universal momentum density.
+
+\section{Formal results and reproducibility}
+The accepted source snapshot is \texttt{880d86a25bf6af6e7746e4ba72f451f371d12b4a}. LeanPool PR \#1396 extended the axial proof to arbitrary directions and organized shared dependencies; PR \#1443 merged packet compatibility and the energy counterexample \cite{pr1396,pr1443}. The seven headline declarations in the verified project card \cite{card} are:
+\begin{small}
+\begin{itemize}
+\item \texttt{LeanEinstein.Stage2.CorkscrewMaxwell.vacuum\_maxwell}
+\item \texttt{LeanEinstein.Stage2.CorkscrewMaxwell.measured\_fields}
+\item \texttt{LeanEinstein.Wave.every\_wavevector}
+\item \texttt{LeanEinstein.Wave.directed\_transport}
+\item \texttt{LeanEinstein.Wave.energy\_limit}
+\item \texttt{MaxwellPackets.Series.compatible}
+\item \texttt{MaxwellPackets.Balance.gap}
+\end{itemize}
+\end{small}
+To reproduce at the source revision, use Git, elan, Python 3.10 or later, Lean 4.36.0 and the committed Lake manifests. The pinned Mathlib revision is \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. From a fresh checkout, run:
+\begin{verbatim}
+git clone https://github.com/gpartin/LeanMaxwellDerivation
+cd LeanMaxwellDerivation
+git checkout 880d86a25bf6af6e7746e4ba72f451f371d12b4a
+lake exe cache get
+python verify.py
+\end{verbatim}
+The package includes module and compiled-assumption audit checks; the permitted foundations are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The merge of PR \#1443 records catalog integration; its validation reports scoped builds, challenge checks, declaration linters, and audits. The reviewed LeanPool port can be checked using its own pinned dependencies. This paper records those accepted results and does not represent a new execution of all project tests.
+
+\section{Scope and future work}
+The results establish prepared source-free waves and explicit restrictions on their superposition in this particular lattice model. They recover the continuum vacuum Maxwell system in the selected readout and units, not a proof of physical electromagnetic ontology. The value $\sqrt{12}$ is a model speed, not an SI prediction. A universal Maxwell limit for arbitrary initial data, stability and convergence for generic nonlinear coupled trajectories, charged-source coupling, material response and detector selection remain separate problems. The existing current comparison shows why gauge-source identification cannot be inferred merely from two discrete continuity equations \cite{currents}. No measured optical result is asserted and no priority claim is made for the classical Maxwell identities. External LeanPool acceptance is evidence of formal integration rather than physics peer review or empirical validation.
+
+\textbf{Research and AI disclosure.} Greg D. Partin directed the investigation. AI assistants produced the Lean implementation and its catalog port and assisted with this exposition. The repository identifies source revisions and retains third-party attribution and license notices. The formal scripts, not the narrative alone, define the exact hypotheses and conclusions.
+
+\begin{thebibliography}{9}
+\bibitem{clock} G. D. Partin. \emph{Machine-Checked Weak-Field Clock Sourcing from a Directed C19 Lattice Action}. V1.0, 2026. \href{https://doi.org/10.5281/zenodo.24899715}{DOI: 10.5281/zenodo.24899715}.
+\bibitem{currents} G. D. Partin. \emph{Two conserved currents on the C19 lattice: Matter phase and the effective Maxwell source}. 2026. \href{https://doi.org/10.5281/zenodo.25253249}{DOI: 10.5281/zenodo.25253249}.
+\bibitem{source} G. D. Partin. \emph{LeanMaxwellDerivation}. Source at the cited commit. \href{https://github.com/gpartin/LeanMaxwellDerivation/tree/880d86a25bf6af6e7746e4ba72f451f371d12b4a}{GitHub snapshot}.
+\bibitem{pr1396} LeanPool. \emph{Streamline the C19 derivations and extend the Maxwell proofs}. \href{https://github.com/LeanPool/lean-pool/pull/1396}{Merged PR \#1396}.
+\bibitem{pr1443} LeanPool. \emph{Extend six C19 projects with packet limits, material readouts and action comparisons}. \href{https://github.com/LeanPool/lean-pool/pull/1443}{Merged PR \#1443}.
+\bibitem{card} LeanPool. \emph{C19 Maxwell waves, summable packets and local balance laws}. \href{https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/c19-maxwell.yaml}{Verified project card}.
+\end{thebibliography}
+\end{document}
