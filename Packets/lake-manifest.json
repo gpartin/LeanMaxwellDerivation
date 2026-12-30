@@ -14,8 +14,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanLorentzInvariance.git",
-      "rev": "a2e49997be331b41ea31d08fc477d0e92ce9084f",
-      "inputRev": "a2e49997be331b41ea31d08fc477d0e92ce9084f",
+      "rev": "c601c757b6436322ff9881bc6328de253f3f510f",
+      "inputRev": "c601c757b6436322ff9881bc6328de253f3f510f",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -26,8 +26,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanGravityDerivation.git",
-      "rev": "0d753446f6f811b0218434682cffff8fbd679a7a",
-      "inputRev": "0d753446f6f811b0218434682cffff8fbd679a7a",
+      "rev": "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e",
+      "inputRev": "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e",
       "subDir": null,
       "scope": "",
       "inherited": true,
@@ -38,8 +38,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanDiracDerivation.git",
-      "rev": "6e7df577034c353db8ec51e49c96cfb455f3147c",
-      "inputRev": "6e7df577034c353db8ec51e49c96cfb455f3147c",
+      "rev": "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2",
+      "inputRev": "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2",
       "subDir": null,
       "scope": "",
       "inherited": true,
@@ -50,8 +50,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "6e13055f085dd4d867eaabdab9ec70e44fb68b7c",
-      "inputRev": "6e13055f085dd4d867eaabdab9ec70e44fb68b7c",
+      "rev": "0604380407f4bf6806e378802ae226bcc0826383",
+      "inputRev": "0604380407f4bf6806e378802ae226bcc0826383",
       "subDir": null,
       "scope": "",
       "inherited": true,
