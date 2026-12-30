@@ -8,7 +8,7 @@ name = "MaxwellPackets"
 [[require]]
 name = "LeanLorentzInvariance"
 git = "https://github.com/gpartin/LeanLorentzInvariance.git"
-rev = "05127217814fbdc639b4dc922c590f6c6abb2c4e"
+rev = "a2e49997be331b41ea31d08fc477d0e92ce9084f"
 
 # The current parent supplies the owner library, including any transitive request for it.
 [[require]]
