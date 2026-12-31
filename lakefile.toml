@@ -3,6 +3,7 @@ defaultTargets = ["LeanMaxwellDerivation"]
 
 [[lean_lib]]
 name = "LeanMaxwellDerivation"
+allowNonModules = true
 
 [[require]]
 name = "C19Core"

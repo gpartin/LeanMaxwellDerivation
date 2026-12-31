@@ -14,8 +14,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanLorentzInvariance.git",
-      "rev": "c601c757b6436322ff9881bc6328de253f3f510f",
-      "inputRev": "c601c757b6436322ff9881bc6328de253f3f510f",
+      "rev": "b484aa77e9b63ec933726576cd8821890541602f",
+      "inputRev": "b484aa77e9b63ec933726576cd8821890541602f",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -26,8 +26,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanGravityDerivation.git",
-      "rev": "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e",
-      "inputRev": "bb55140f90c46d650bcb009d0a22b9cfbfe88d8e",
+      "rev": "4fc5cf89c0687e7eacaf38d5c24e7237914336ec",
+      "inputRev": "4fc5cf89c0687e7eacaf38d5c24e7237914336ec",
       "subDir": null,
       "scope": "",
       "inherited": true,
