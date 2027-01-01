@@ -52,7 +52,9 @@ private theorem axial_deriv (f : ℝ → ℝ) (hf : Differentiable ℝ f) (x : S
     simp only [← Space.coord_apply, ← Space.coordCLM_apply]
     fun_prop
   have hd := (hf (x 2)).hasDerivAt.comp_hasFDerivAt x (hcoord x).hasFDerivAt
-  rw [Space.deriv_eq, hd.fderiv]
+  rw [Space.deriv_eq]
+  change fderiv ℝ (f ∘ (fun y : Space => y 2)) x (Space.basis i) = _
+  rw [hd.fderiv]
   change deriv f (x 2) * (fderiv ℝ (fun y : Space => y 2) x (Space.basis i)) = _
   rw [← Space.deriv_eq, Space.deriv_component]
   split <;> simp_all
@@ -60,12 +62,26 @@ private theorem axial_deriv (f : ℝ → ℝ) (hf : Differentiable ℝ f) (x : S
 private theorem axial_div (f : ℝ → Fin 3 → ℝ)
     (hf : ∀ j, Differentiable ℝ (fun z => f z j)) (x : Space) :
     Space.div (fun y => WithLp.toLp 2 (f (y 2))) x = deriv (fun z => f z 2) (x 2) := by
-  simp [Space.div, Fin.sum_univ_three, axial_deriv, hf]
+  have H (i j : Fin 3) := axial_deriv (fun z => f z j) (hf j) x i
+  change Space.deriv 0 (fun y => f (y 2) 0) x + Space.deriv 1 (fun y => f (y 2) 1) x +
+    Space.deriv 2 (fun y => f (y 2) 2) x = _
+  rw [H 0 0, H 1 1, H 2 2]
+  norm_num
 
 private theorem axial_curl (f : ℝ → Fin 3 → ℝ)
     (hf : ∀ j, Differentiable ℝ (fun z => f z j)) (x : Space) (j : Fin 3) :
     Space.curl (fun y => WithLp.toLp 2 (f (y 2))) x j = axialCurl f (x 2) j := by
-  fin_cases j <;> simp [Space.curl, axialCurl, axial_deriv, hf]
+  have H (i j : Fin 3) := axial_deriv (fun z => f z j) (hf j) x i
+  fin_cases j
+  · change Space.deriv 1 (fun y => f (y 2) 2) x - Space.deriv 2 (fun y => f (y 2) 1) x = -deriv (fun z => f z 1) (x 2)
+    rw [H 1 2, H 2 1]
+    norm_num
+  · change Space.deriv 2 (fun y => f (y 2) 0) x - Space.deriv 0 (fun y => f (y 2) 2) x = deriv (fun z => f z 0) (x 2)
+    rw [H 2 0, H 0 2]
+    norm_num
+  · change Space.deriv 0 (fun y => f (y 2) 1) x - Space.deriv 1 (fun y => f (y 2) 0) x = 0
+    rw [H 0 1, H 1 0]
+    norm_num
 
 private theorem time_deriv (f : ℝ → Fin 3 → ℝ)
     (hf : ∀ j, Differentiable ℝ (fun z => f z j)) (t : Time) (j : Fin 3) :
@@ -104,11 +120,15 @@ theorem native_vacuum_equations (p : ApprovedLight.Probe) (k : ℝ) (t : Time) (
   · exact (axial_div _ (Bspace p k t.val) x).trans hB
   · ext j
     change Space.curl (electric p k t) x j = -Time.deriv (fun s => magnetic p k s x) t j
-    rw [electric, axial_curl _ (Espace p k t.val), magnetic, time_deriv _ (Btime p k (x 2))]
+    change Space.curl (fun y => WithLp.toLp 2 (electricField p k t.val (y 2))) x j =
+      -Time.deriv (fun s => WithLp.toLp 2 (magneticField p k s.val (x 2))) t j
+    rw [axial_curl _ (Espace p k t.val), time_deriv _ (Btime p k (x 2))]
     linarith [hF j]
   · ext j
     change Time.deriv (fun s => electric p k s x) t j = 12 * Space.curl (magnetic p k t) x j
-    rw [electric, time_deriv _ (Etime p k (x 2)), magnetic, axial_curl _ (Bspace p k t.val)]
+    change Time.deriv (fun s => WithLp.toLp 2 (electricField p k s.val (x 2))) t j =
+      12 * Space.curl (fun y => WithLp.toLp 2 (magneticField p k t.val (y 2))) x j
+    rw [time_deriv _ (Etime p k (x 2)), axial_curl _ (Bspace p k t.val)]
     exact hA j
 
 /-- Physlib's independently implemented electromagnetic potential from field
@@ -126,9 +146,9 @@ theorem potential_recovers_fields (c : SpeedOfLight) (p : ApprovedLight.Probe) (
   constructor
   · exact ofElectromagneticField_electricField _ _ (electric_smooth p k 1)
       (magnetic_smooth p k 2) hd hf
-  · apply ofElectromagneticField_magneticField _ _ _ hd
-    intro t
-    exact (magnetic_smooth p k 1).comp (contDiff_const.prodMk contDiff_id)
+  · have hm (t : Time) : ContDiff ℝ 1 (magnetic p k t) := by
+      exact (magnetic_smooth p k 1).comp (contDiff_const.prodMk contDiff_id)
+    exact ofElectromagneticField_magneticField (c := c) (electric p k) (magnetic p k) hm hd
 
 /-- In native continuum units the speed squared is twelve. Setting permeability
 one fixes the unit convention; the permittivity then follows from that speed.
