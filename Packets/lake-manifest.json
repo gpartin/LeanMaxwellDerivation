@@ -13,6 +13,18 @@
     },
     {
       "type": "git",
+      "url": "https://github.com/leanprover-community/physlib.git",
+      "rev": "1086452ebb02c5a1390630040c8ccf2f857d510e",
+      "inputRev": "1086452ebb02c5a1390630040c8ccf2f857d510e",
+      "subDir": null,
+      "scope": "",
+      "inherited": true,
+      "name": "Physlib",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "git",
       "url": "https://github.com/gpartin/LeanLorentzInvariance.git",
       "rev": "b484aa77e9b63ec933726576cd8821890541602f",
       "inputRev": "b484aa77e9b63ec933726576cd8821890541602f",
