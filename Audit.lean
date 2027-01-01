@@ -21,6 +21,7 @@ run_cmd do
     "LeanMaxwellDerivation.ApprovedLight",
     "LeanMaxwellDerivation.Corkscrew",
     "LeanMaxwellDerivation.Maxwell",
+    "LeanMaxwellDerivation.PhyslibComparison",
     "LeanMaxwellDerivation.Carrier",
     "LeanMaxwellDerivation.CenteredMomentum",
     "LeanMaxwellDerivation.Dispersion",
@@ -84,3 +85,6 @@ run_cmd do
 #print axioms LeanEinstein.Wave.Live.unchanged
 #print axioms LeanEinstein.Wave.Live.propagate
 #print axioms LeanEinstein.Wave.Live.observe
+
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison.native_vacuum_equations
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison.potential_recovers_fields
