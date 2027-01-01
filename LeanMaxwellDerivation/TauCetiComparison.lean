@@ -180,8 +180,8 @@ private theorem tangent_trial_deriv (p : ApprovedLight.Probe) (j : Fin 3) (θ : 
     HasDerivAt (tangent p j) (-potentialProfile p θ j) θ := by
   unfold tangent
   fin_cases j
-  · simpa [tangent,potentialProfile,profile,Corkscrew.field,-Complex.ofReal_cos]
-      using (Real.hasDerivAt_sin θ).neg
+  · change HasDerivAt (fun x : ℝ => -Real.sin x) (-Real.cos θ) θ
+    exact (Real.hasDerivAt_sin θ).neg
   · simpa [tangent,potentialProfile,profile,Corkscrew.field,-Complex.ofReal_sin,neg_mul]
       using (Real.hasDerivAt_cos θ).const_mul p.hand
   · simpa [tangent,potentialProfile,profile,Corkscrew.field] using hasDerivAt_const θ (0:ℝ)
@@ -258,22 +258,21 @@ theorem trial_symbol_iff_vacuum_laws (p : ApprovedLight.Probe) (ω k t z : ℝ) 
   · intro hs
     refine ⟨he,hb,hf,?_⟩
     intro j
-    have ha := trial_ampere_residual p ω k t z j
     have hi (i : Fin 4) := hs i
     fin_cases j
     · have hh := hi 1
       rw [trial_symbol_residual] at hh
       change (ω^2 - 12*k^2)*potentialProfile p (trialPhase ω k t z) 0 = 0 at hh
-      change deriv (fun s => trialE p ω k s z 0) t - 12 * axialCurl (trialB p ω k t) z 0 = _ at ha
+      have ha := trial_ampere_residual p ω k t z 0
       rw [hh] at ha
       exact sub_eq_zero.mp ha
     · have hh := hi 2
       rw [trial_symbol_residual] at hh
       change (ω^2 - 12*k^2)*potentialProfile p (trialPhase ω k t z) 1 = 0 at hh
-      change deriv (fun s => trialE p ω k s z 1) t - 12 * axialCurl (trialB p ω k t) z 1 = _ at ha
+      have ha := trial_ampere_residual p ω k t z 1
       rw [hh] at ha
       exact sub_eq_zero.mp ha
-    · change deriv (fun s => trialE p ω k s z 2) t - 12 * axialCurl (trialB p ω k t) z 2 = _ at ha
+    · have ha := trial_ampere_residual p ω k t z 2
       rw [potentialProfile_longitudinal, mul_zero] at ha
       exact sub_eq_zero.mp ha
   · rintro ⟨_,_,_,ha⟩ i
