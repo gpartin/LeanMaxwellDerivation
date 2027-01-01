@@ -132,12 +132,26 @@ theorem native_vacuum_equations (p : ApprovedLight.Probe) (k : ℝ) (t : Time) (
     rw [time_deriv _ (Etime p k (x 2)), axial_curl _ (Bspace p k t.val)]
     exact hA j
 
-set_option maxHeartbeats 1200000 in
 /-- Physlib's independently implemented electromagnetic potential from field
 observations recovers both native readings, using its own integrability results. -/
 def externalPotential (c : SpeedOfLight) (p : ApprovedLight.Probe) (k : ℝ) :
     ElectromagneticPotential 3 := ofElectromagneticField c (electric p k) (magnetic p k)
 
+/-- The spatial slice is smooth directly by the component formula, avoiding
+unfolding the full uncurried potential during elaboration. -/
+theorem magnetic_slice_smooth (p : ApprovedLight.Probe) (k : ℝ) (t : Time) :
+    ContDiff ℝ 1 (magnetic p k t) := by
+  apply contDiff_euclidean.mpr
+  intro j
+  change ContDiff ℝ 1 (fun x : Space => magneticField p k t.val (x 2) j)
+  have hx : ContDiff ℝ 1 (fun x : Space => x 2) := by
+    simp only [← Space.coord_apply, ← Space.coordCLM_apply]
+    fun_prop
+  have hf : ContDiff ℝ 1 (fun z => magneticField p k t.val z j) := by
+    fin_cases j <;> simp [magneticField, tangent] <;> fun_prop
+  exact hf.comp hx
+
+set_option maxHeartbeats 1200000 in
 theorem potential_recovers_fields (c : SpeedOfLight) (p : ApprovedLight.Probe) (k : ℝ) :
     (externalPotential c p k).electricField c = electric p k ∧
     (externalPotential c p k).magneticField c = magnetic p k := by
@@ -148,11 +162,8 @@ theorem potential_recovers_fields (c : SpeedOfLight) (p : ApprovedLight.Probe) (
   constructor
   · exact ofElectromagneticField_electricField _ _ (electric_smooth p k 1)
       (magnetic_smooth p k 2) hd hf
-  · have hm (t : Time) : ContDiff ℝ 1 (magnetic p k t) := by
-      have hpair : ContDiff ℝ 1 (fun x : Space => (t,x)) := contDiff_const.prodMk contDiff_id
-      exact (magnetic_smooth p k 1).comp hpair
-    change (ofElectromagneticField c (electric p k) (magnetic p k)).magneticField c = magnetic p k
-    exact ofElectromagneticField_magneticField (c := c) (electric p k) (magnetic p k) hm hd
+  · exact ofElectromagneticField_magneticField (c := c) (electric p k) (magnetic p k)
+      (magnetic_slice_smooth p k) hd
 
 /-- In native continuum units the speed squared is twelve. Setting permeability
 one fixes the unit convention; the permittivity then follows from that speed.
@@ -211,5 +222,15 @@ theorem imported_maxwell_laws (p : ApprovedLight.Probe) (k : ℝ) (t : Time) (x 
   refine ⟨?_, hB, hF, ?_⟩
   · simpa using hE
   · simpa [vacuum] using hA
+
+/-- A prepared right-handed native wave gives a strictly nonzero field in the
+actual imported potential: this rules out a zero-solution-only comparison. -/
+theorem nonzero_external_wave :
+    0 < (externalPotential vacuum.c ApprovedLight.Probe.right 1).electricField vacuum.c
+      (⟨0⟩ : Time) (⟨fun _ => 0⟩ : Space) 1 := by
+  rw [(potential_recovers_fields vacuum.c ApprovedLight.Probe.right 1).1]
+  change 0 < electricField ApprovedLight.Probe.right 1 0 0 1
+  simp [electricField, tangent, ApprovedLight.Probe.hand, ApprovedLight.Probe.rightHand]
+  positivity
 
 end LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison
