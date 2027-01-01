@@ -6,3 +6,4 @@ import LeanMaxwellDerivation.Selection
 import LeanMaxwellDerivation.Medium
 import LeanMaxwellDerivation.Response
 import LeanMaxwellDerivation.PhyslibComparison
+import LeanMaxwellDerivation.TauCetiComparison
