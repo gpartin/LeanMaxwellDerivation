@@ -180,8 +180,8 @@ private theorem tangent_trial_deriv (p : ApprovedLight.Probe) (j : Fin 3) (θ : 
     HasDerivAt (tangent p j) (-potentialProfile p θ j) θ := by
   unfold tangent
   fin_cases j
-  · change HasDerivAt (fun x : ℝ => -Real.sin x) (-Real.cos θ) θ
-    exact (Real.hasDerivAt_sin θ).neg
+  · have hn : HasDerivAt (fun x : ℝ => -Real.sin x) (-Real.cos θ) θ := (Real.hasDerivAt_sin θ).neg
+    simpa [potentialProfile,profile,Corkscrew.field,-Complex.ofReal_cos] using hn
   · simpa [tangent,potentialProfile,profile,Corkscrew.field,-Complex.ofReal_sin,neg_mul]
       using (Real.hasDerivAt_cos θ).const_mul p.hand
   · simpa [tangent,potentialProfile,profile,Corkscrew.field] using hasDerivAt_const θ (0:ℝ)
