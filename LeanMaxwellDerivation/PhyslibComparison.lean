@@ -231,6 +231,5 @@ theorem nonzero_external_wave :
   rw [(potential_recovers_fields vacuum.c ApprovedLight.Probe.right 1).1]
   change 0 < electricField ApprovedLight.Probe.right 1 0 0 1
   simp [electricField, tangent, ApprovedLight.Probe.hand, ApprovedLight.Probe.rightHand]
-  positivity
 
 end LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison
