@@ -22,6 +22,7 @@ run_cmd do
     "LeanMaxwellDerivation.Corkscrew",
     "LeanMaxwellDerivation.Maxwell",
     "LeanMaxwellDerivation.PhyslibComparison",
+    "LeanMaxwellDerivation.TauCetiComparison",
     "LeanMaxwellDerivation.Carrier",
     "LeanMaxwellDerivation.CenteredMomentum",
     "LeanMaxwellDerivation.Dispersion",
@@ -93,3 +94,11 @@ run_cmd do
 #print axioms LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison.imported_maxwell_laws
 
 #print axioms LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison.nonzero_external_wave
+
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_history_to_independent_symbol
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_symbol_gauge_shift
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_symbol_nonzero
+
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.trial_symbol_iff_vacuum_laws
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.trial_offshell_nonzero
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.TauCetiComparison.native_symbol_implies_four_laws
