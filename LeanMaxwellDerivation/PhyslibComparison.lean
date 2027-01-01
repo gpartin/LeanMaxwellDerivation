@@ -7,7 +7,7 @@ import Physlib.Electromagnetism.ThreeDimension.MaxwellEquations
 
 noncomputable section
 namespace LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison
-open Electromagnetism ElectromagneticPotential
+open Electromagnetism ElectromagneticPotential ContDiff
 
 /-- The native electric and magnetic observations on Physlib's actual time and
 space types: no Maxwell equation is taken as a hypothesis. -/
@@ -63,6 +63,7 @@ private theorem axial_div (f : ℝ → Fin 3 → ℝ)
     (hf : ∀ j, Differentiable ℝ (fun z => f z j)) (x : Space) :
     Space.div (fun y => WithLp.toLp 2 (f (y 2))) x = deriv (fun z => f z 2) (x 2) := by
   have H (i j : Fin 3) := axial_deriv (fun z => f z j) (hf j) x i
+  simp only [Space.div, Fin.sum_univ_three]
   change Space.deriv 0 (fun y => f (y 2) 0) x + Space.deriv 1 (fun y => f (y 2) 1) x +
     Space.deriv 2 (fun y => f (y 2) 2) x = _
   rw [H 0 0, H 1 1, H 2 2]
@@ -131,6 +132,7 @@ theorem native_vacuum_equations (p : ApprovedLight.Probe) (k : ℝ) (t : Time) (
     rw [time_deriv _ (Etime p k (x 2)), axial_curl _ (Bspace p k t.val)]
     exact hA j
 
+set_option maxHeartbeats 1200000 in
 /-- Physlib's independently implemented electromagnetic potential from field
 observations recovers both native readings, using its own integrability results. -/
 def externalPotential (c : SpeedOfLight) (p : ApprovedLight.Probe) (k : ℝ) :
@@ -147,7 +149,9 @@ theorem potential_recovers_fields (c : SpeedOfLight) (p : ApprovedLight.Probe) (
   · exact ofElectromagneticField_electricField _ _ (electric_smooth p k 1)
       (magnetic_smooth p k 2) hd hf
   · have hm (t : Time) : ContDiff ℝ 1 (magnetic p k t) := by
-      exact (magnetic_smooth p k 1).comp (contDiff_const.prodMk contDiff_id)
+      have hpair : ContDiff ℝ 1 (fun x : Space => (t,x)) := contDiff_const.prodMk contDiff_id
+      exact (magnetic_smooth p k 1).comp hpair
+    change (ofElectromagneticField c (electric p k) (magnetic p k)).magneticField c = magnetic p k
     exact ofElectromagneticField_magneticField (c := c) (electric p k) (magnetic p k) hm hd
 
 /-- In native continuum units the speed squared is twelve. Setting permeability
@@ -179,7 +183,7 @@ theorem external_vacuum_extremum (p : ApprovedLight.Probe) (k : ℝ) :
   · rw [he, LorentzCurrentDensity.chargeDensity_zero]
     simpa using hd
   · intro j
-    rw [← magneticField_curl_eq_magneticFieldMatrix _ (hs.of_le (by simp : (2 : WithTop ℕ∞) ≤ ∞)),
+    rw [← magneticField_curl_eq_magneticFieldMatrix _ (hs.of_le ENat.LEInfty.out),
       he, hb, LorentzCurrentDensity.currentDensity_zero]
     have hj := congrArg (fun v : EuclideanSpace ℝ (Fin 3) => v j) ha
     change Time.deriv (fun s => electric p k s x) t j =
