@@ -44,13 +44,13 @@ theorem potential_time_deriv (p : ApprovedLight.Probe) (k t z : ℝ) (j : Fin 3)
     HasDerivAt (fun s => potential p k s z j) (-electricField p k t z j) t := by
   have hl := ((hasDerivAt_id' t).const_mul (Real.sqrt 12 * k)).const_sub (k * z)
   have hp := (potentialProfile_deriv p j (phase k t z)).comp t hl
-  convert hp using 1 <;> simp [potential, phase, electricField] <;> ring
+  convert hp using 1 <;> simp [potential, phase, electricField, Function.comp_def] <;> ring
 
 theorem potential_axial_deriv (p : ApprovedLight.Probe) (k t z : ℝ) (j : Fin 3) :
     HasDerivAt (fun s => potential p k t s j) (k * tangent p j (phase k t z)) z := by
   have hl := ((hasDerivAt_id' z).const_mul k).sub_const (Real.sqrt 12 * k * t)
   have hp := (potentialProfile_deriv p j (phase k t z)).comp z hl
-  convert hp using 1 <;> simp [potential, phase] <;> ring
+  convert hp using 1 <;> simp [potential, phase, Function.comp_def] <;> ring
 
 theorem potential_observations (p : ApprovedLight.Probe) (k t z : ℝ) :
     (∀ j, -deriv (fun s => potential p k s z j) t = electricField p k t z j) ∧
@@ -123,7 +123,7 @@ native representative. This does not introduce an off-shell gauge symmetry
 of the underlying nonlinear lattice. -/
 theorem native_symbol_gauge_shift (p : ApprovedLight.Probe) (k t z r : ℝ) :
     residual k ((fun i => C (nativeAmplitude p k t z i)) +
-      C r • TauCeti.raisedCovector inverseMetric) = 0 := by
+      (C r : MvPolynomial (Fin 4) ℝ) • TauCeti.raisedCovector inverseMetric) = 0 := by
   unfold residual
   rw [Matrix.mulVec_add, Matrix.mulVec_smul,
     TauCeti.maxwellSymbol_mulVec_raisedCovector, smul_zero, add_zero]
