@@ -5,7 +5,7 @@ Released under MIT license as described in the file LICENSE.
 module
 
 public import LeanMaxwellDerivation.Maxwell
-public import Physlib.Electromagnetism.ThreeDimension.Maxwell
+public import Physlib.Electromagnetism.ThreeDimension.MaxwellEquations
 
 @[expose] public section
 noncomputable section
