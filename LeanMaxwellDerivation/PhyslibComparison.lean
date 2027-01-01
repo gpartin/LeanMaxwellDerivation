@@ -130,4 +130,62 @@ theorem potential_recovers_fields (c : SpeedOfLight) (p : ApprovedLight.Probe) (
     intro t
     exact (magnetic_smooth p k 1).comp (contDiff_const.prodMk contDiff_id)
 
+/-- In native continuum units the speed squared is twelve. Setting permeability
+one fixes the unit convention; the permittivity then follows from that speed.
+No electromagnetic field equation is imposed by this choice. -/
+def vacuum : FreeSpace := ⟨1/12, 1, by norm_num, by norm_num⟩
+
+theorem vacuum_speed_sq : (vacuum.c : ℝ) ^ 2 = 12 := by
+  rw [FreeSpace.c_sq]
+  norm_num [vacuum]
+
+theorem potential_smooth (c : SpeedOfLight) (p : ApprovedLight.Probe) (k : ℝ) :
+    ContDiff ℝ ∞ (externalPotential c p k) := by
+  rw [contDiff_infty]
+  intro n
+  exact contDiff_ofElectromagneticField c _ _ (electric_smooth p k n) (magnetic_smooth p k n)
+
+/-- The reconstructed native pair is an extremum of Physlib's independent
+Maxwell Lagrangian with zero current. This is its actual covariant target,
+not merely the native transcription of four equations. -/
+theorem external_vacuum_extremum (p : ApprovedLight.Probe) (k : ℝ) :
+    IsExtrema vacuum (externalPotential vacuum.c p k) (0 : LorentzCurrentDensity 3) := by
+  have hs := potential_smooth vacuum.c p k
+  rw [isExtrema_iff_gauss_ampere_magneticFieldMatrix hs 0 contDiff_const]
+  intro t x
+  obtain ⟨he, hb⟩ := potential_recovers_fields vacuum.c p k
+  obtain ⟨hd, _, _, ha⟩ := native_vacuum_equations p k t x
+  refine ⟨?_, ?_⟩
+  · rw [he, LorentzCurrentDensity.chargeDensity_zero]
+    simpa using hd
+  · intro j
+    rw [← magneticField_curl_eq_magneticFieldMatrix _ (hs.of_le (by simp : (2 : WithTop ℕ∞) ≤ ∞)),
+      he, hb, LorentzCurrentDensity.currentDensity_zero]
+    have hj := congrArg (fun v : EuclideanSpace ℝ (Fin 3) => v j) ha
+    change Time.deriv (fun s => electric p k s x) t j =
+      12 * Space.curl (magnetic p k t) x j at hj
+    simp [vacuum, hj]
+
+/-- The recovered independent Lagrangian extremum produces the four Physlib
+Maxwell theorems through their proven implication, with the original field
+readout recovered exactly. -/
+theorem imported_maxwell_laws (p : ApprovedLight.Probe) (k : ℝ) (t : Time) (x : Space) :
+    let A := externalPotential vacuum.c p k
+    Space.div (A.electricField vacuum.c t) x = 0 ∧
+    Space.div (A.magneticField vacuum.c t) x = 0 ∧
+    Space.curl (A.electricField vacuum.c t) x = -Time.deriv (fun s => A.magneticField vacuum.c s x) t ∧
+    Space.curl (A.magneticField vacuum.c t) x =
+      ((1/12 : ℝ)) • Time.deriv (fun s => A.electricField vacuum.c s x) t := by
+  dsimp only
+  have hs := potential_smooth vacuum.c p k
+  have hJ : ContDiff ℝ ∞ (0 : LorentzCurrentDensity 3) := contDiff_const
+  have h := external_vacuum_extremum p k
+  have hE := ThreeDimension.gaussLawElectric _ 0 t x h hs hJ
+  have hB := ThreeDimension.gaussLawMagnetic (𝓕 := vacuum) _ t x hs
+  have hF := ThreeDimension.faradayLaw (𝓕 := vacuum) _ t x hs
+  have hA := ThreeDimension.ampereLaw _ 0 t x h hs hJ
+  refine ⟨?_, hB, hF, ?_⟩
+  · simpa using hE
+  · simpa [vacuum] using hA
+
 end LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison

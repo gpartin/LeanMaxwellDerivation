@@ -88,3 +88,6 @@ run_cmd do
 
 #print axioms LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison.native_vacuum_equations
 #print axioms LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison.potential_recovers_fields
+
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison.external_vacuum_extremum
+#print axioms LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison.imported_maxwell_laws
