@@ -2,12 +2,9 @@
 Copyright (c) 2026 Greg D. Partin. All rights reserved.
 Released under MIT license as described in the file LICENSE.
 -/
-module
+import LeanMaxwellDerivation.Maxwell
+import Physlib.Electromagnetism.ThreeDimension.MaxwellEquations
 
-public import LeanMaxwellDerivation.Maxwell
-public import Physlib.Electromagnetism.ThreeDimension.MaxwellEquations
-
-@[expose] public section
 noncomputable section
 namespace LeanEinstein.Stage2.CorkscrewMaxwell.PhyslibComparison
 open Electromagnetism ElectromagneticPotential
